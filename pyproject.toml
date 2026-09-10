@@ -1,0 +1,2 @@
+[tool.vercel]
+entrypoint = "python_backend/main.py"
