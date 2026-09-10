@@ -7,11 +7,17 @@ import json
 import uuid
 import datetime
 from threading import Lock
+import tempfile
 from typing import Dict, List, Any, Optional  # noqa: UP035
 
+is_serverless = bool(os.getenv("VERCEL") or os.getenv("AWS_LAMBDA_FUNCTION_NAME") or os.getenv("NOW_REGION"))
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA_DIR = os.path.join(BASE_DIR, 'data')
+LOCAL_DATA_DIR = os.path.join(BASE_DIR, 'data')
+SERVERLESS_DATA_DIR = os.path.join(tempfile.gettempdir(), 'infotech-whatsapp-bot')
+
+DATA_DIR = SERVERLESS_DATA_DIR if is_serverless else LOCAL_DATA_DIR
 DB_FILE = os.path.join(DATA_DIR, 'db.json')
+SEED_FILE = os.path.join(LOCAL_DATA_DIR, 'db.json')
 
 
 class Database:
@@ -35,9 +41,15 @@ class Database:
 
     def load(self):
         with self.lock:
+            path_to_load = None
             if os.path.exists(self.db_path):
+                path_to_load = self.db_path
+            elif os.path.exists(SEED_FILE):
+                path_to_load = SEED_FILE
+
+            if path_to_load:
                 try:
-                    with open(self.db_path, 'r', encoding='utf-8') as f:
+                    with open(path_to_load, 'r', encoding='utf-8') as f:
                         loaded = json.load(f)
                         self.data.update(loaded)
                 except Exception as e:
@@ -45,8 +57,8 @@ class Database:
 
     def save(self):
         with self.lock:
-            os.makedirs(os.path.dirname(self.db_path), exist_ok=True)
             try:
+                os.makedirs(os.path.dirname(self.db_path), exist_ok=True)
                 with open(self.db_path, 'w', encoding='utf-8') as f:
                     json.dump(self.data, f, indent=2, ensure_ascii=False)
             except Exception as e:

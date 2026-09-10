@@ -16,8 +16,16 @@ async function runVerification() {
 
   serverProcess.stdout.on('data', d => {});
   serverProcess.stderr.on('data', d => console.error('[Server stderr]:', d.toString()));
-
-  await wait(2000);
+  // Poll until server is ready (up to 10 seconds)
+  for (let i = 0; i < 25; i++) {
+    await wait(400);
+    try {
+      const res = await axios.get('http://localhost:3000/health');
+      if (res.data && res.data.status === 'ok') {
+        break;
+      }
+    } catch (_) {}
+  }
 
   try {
     const health = await axios.get('http://localhost:3000/health');
