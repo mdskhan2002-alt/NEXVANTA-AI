@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node src/server.js",
-    "test": "node tests/testBot.js && node tests/testServerEndpoints.js"
+    "build": "echo 'Ready for deployment'",
+    "test": "node tests/testVercel.js && node tests/testBot.js && node tests/testServerEndpoints.js"
   },
   "keywords": [],
   "type": "commonjs",

@@ -17,11 +17,56 @@ document.addEventListener('DOMContentLoaded', () => {
   updateWebhookDisplay();
 });
 
+let pollingInterval = null;
+
+function startPollingFallback() {
+  if (pollingInterval) return;
+  pollingInterval = setInterval(() => {
+    if (document.visibilityState === 'visible') {
+      if (currentTab === 'dashboard') {
+        loadDashboardData();
+      } else if (currentTab === 'leads') {
+        loadLeads();
+      } else if (currentTab === 'tickets') {
+        loadTickets();
+      }
+    }
+  }, 10000);
+}
+
+function stopPollingFallback() {
+  if (pollingInterval) {
+    clearInterval(pollingInterval);
+    pollingInterval = null;
+  }
+}
+
 function initSocket() {
   try {
-    socket = io();
+    if (typeof io !== 'function') {
+      console.log('Socket.io client not available; running in polling mode');
+      startPollingFallback();
+      return;
+    }
+
+    socket = io({
+      reconnectionAttempts: 5,
+      timeout: 5000,
+      transports: ['websocket', 'polling']
+    });
+
     socket.on('connect', () => {
       console.log('Connected to real-time server');
+      stopPollingFallback();
+    });
+
+    socket.on('connect_error', () => {
+      // In serverless environments like Vercel, socket may not connect; fall back to polling
+      startPollingFallback();
+    });
+
+    socket.on('disconnect', () => {
+      startPollingFallback();
     });
 
     socket.on('metrics_updated', (metrics) => {
@@ -47,6 +92,7 @@ function initSocket() {
     });
   } catch (err) {
     console.error('Socket init error:', err);
+    startPollingFallback();
   }
 }
 

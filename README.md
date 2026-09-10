@@ -120,7 +120,18 @@ Open your browser at:
    - Copy **Phone Number ID** ➔ Paste into `.env` as `META_PHONE_NUMBER_ID` (or in the Admin Dashboard Settings).
    - Generate a **Permanent System User Access Token** ➔ Paste as `META_ACCESS_TOKEN`.
 5. In **Configuration**:
-   - Set **Callback URL** to: `https://your-domain.com/webhook` (use Ngrok, Cloudflare Tunnel, or live server domain).
+   - Set **Callback URL** to: `https://<your-vercel-domain>.vercel.app/webhook` (or Render/Ngrok URL).
    - Set **Verify Token** to: `infotech_verify_token_2026` (or the token configured in Admin Settings).
    - Click **Verify and save**.
    - Under **Webhook fields**, click **Manage** and subscribe to `messages`.
+
+---
+
+## ⚡ Deployment & Vercel Hosting
+
+The project is pre-configured for instant zero-config deployment on **Vercel**:
+- Simply connect this GitHub repository in [Vercel](https://vercel.com/new).
+- Add environment variables (`META_PHONE_NUMBER_ID`, `META_ACCESS_TOKEN`, `META_VERIFY_TOKEN`).
+- Click **Deploy**!
+- For detailed instructions and CLI deployment, see [DEPLOYMENT.md](file:///c:/Users/mdskh/Documents/whataaps%20chatbout/DEPLOYMENT.md).
+

@@ -60,7 +60,16 @@ async function runVerification() {
 
     console.log('\n🌟 ALL ENDPOINTS VERIFIED & WORKING PERFECTLY!');
   } finally {
-    serverProcess.kill();
+    if (serverProcess && serverProcess.pid) {
+      if (process.platform === 'win32') {
+        try {
+          const { execSync } = require('child_process');
+          execSync(`taskkill /pid ${serverProcess.pid} /T /F 2>nul`, { stdio: 'ignore' });
+        } catch (_) {}
+      } else {
+        serverProcess.kill('SIGTERM');
+      }
+    }
   }
 }
 

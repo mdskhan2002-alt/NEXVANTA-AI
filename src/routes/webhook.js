@@ -34,14 +34,11 @@ router.get('/', (req, res) => {
  * POST /webhook - WhatsApp Cloud API Incoming Messages
  */
 router.post('/', async (req, res) => {
-  // Always respond with 200 OK immediately to acknowledge Meta webhook
-  res.status(200).send('EVENT_RECEIVED');
-
   try {
     const body = req.body;
 
     if (body.object !== 'whatsapp_business_account') {
-      return;
+      return res.status(200).send('EVENT_RECEIVED');
     }
 
     const entry = body.entry?.[0];
@@ -51,7 +48,7 @@ router.post('/', async (req, res) => {
 
     if (!messages || messages.length === 0) {
       // Status update (sent, delivered, read)
-      return;
+      return res.status(200).send('EVENT_RECEIVED');
     }
 
     const message = messages[0];
@@ -119,8 +116,11 @@ router.post('/', async (req, res) => {
       socketManager.emitToConversation(fromPhone, 'new_message', botSavedMsg);
       socketManager.emitEvent('conversation_updated', db.getConversation(fromPhone));
     }
+
+    return res.status(200).send('EVENT_RECEIVED');
   } catch (err) {
     console.error('[Webhook Error] Exception handling webhook payload:', err);
+    return res.status(200).send('EVENT_RECEIVED');
   }
 });
 

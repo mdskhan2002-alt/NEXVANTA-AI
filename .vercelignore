@@ -1,0 +1,9 @@
+.git
+.github
+tests/
+Dockerfile
+.dockerignore
+Procfile
+render.yaml
+start.bat
+*.log

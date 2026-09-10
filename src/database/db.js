@@ -3,12 +3,23 @@ const path = require('path');
 const { v4: uuidv4 } = require('uuid');
 const defaultData = require('../config/defaultData');
 
-const DATA_DIR = path.join(__dirname, '../../data');
-const DB_FILE = path.join(DATA_DIR, 'db.json');
+const os = require('os');
+const isServerless = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME || process.env.NOW_REGION);
 
-// Ensure data directory exists
-if (!fs.existsSync(DATA_DIR)) {
-  fs.mkdirSync(DATA_DIR, { recursive: true });
+const LOCAL_DATA_DIR = path.join(__dirname, '../../data');
+const SERVERLESS_DATA_DIR = path.join(os.tmpdir(), 'infotech-whatsapp-bot');
+
+const DATA_DIR = isServerless ? SERVERLESS_DATA_DIR : LOCAL_DATA_DIR;
+const DB_FILE = path.join(DATA_DIR, 'db.json');
+const SEED_FILE = path.join(__dirname, '../../data/db.json');
+
+// Safely ensure data directory exists
+try {
+  if (!fs.existsSync(DATA_DIR)) {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+  }
+} catch (e) {
+  // Read-only filesystem in cloud serverless
 }
 
 class Database {
@@ -31,8 +42,14 @@ class Database {
 
   load() {
     try {
+      let raw = null;
       if (fs.existsSync(DB_FILE)) {
-        const raw = fs.readFileSync(DB_FILE, 'utf8');
+        raw = fs.readFileSync(DB_FILE, 'utf8');
+      } else if (fs.existsSync(SEED_FILE)) {
+        raw = fs.readFileSync(SEED_FILE, 'utf8');
+      }
+
+      if (raw) {
         const parsed = JSON.parse(raw);
         this.data = {
           ...this.data,
@@ -103,6 +120,9 @@ class Database {
 
   save() {
     try {
+      if (!fs.existsSync(DATA_DIR)) {
+        try { fs.mkdirSync(DATA_DIR, { recursive: true }); } catch (_) {}
+      }
       const tempPath = `${DB_FILE}.tmp`;
       fs.writeFileSync(tempPath, JSON.stringify(this.data, null, 2), 'utf8');
       try {
@@ -115,7 +135,7 @@ class Database {
         }
       }
     } catch (err) {
-      console.error('Error saving database file:', err);
+      console.warn('Notice: Could not persist database file to disk (operating in serverless/in-memory mode):', err.message);
     }
   }
 

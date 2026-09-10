@@ -1,6 +1,6 @@
 {
   "company": {
-    "name": "Infotech Software SMS",
+    "name": "Infotech Software",
     "tagline": "Premier Software & Enterprise SMS Solutions Partner",
     "phone": "7701921073",
     "altPhone": "7564872922",
@@ -9,13 +9,13 @@
     "supportEmail": "support@infotechsoftwaresms.com",
     "salesEmail": "sales@infotechsoftwaresms.com",
     "website": "https://www.infotechsoftwaresms.com",
-    "address": "Rashid Colony graeter noida",
+    "address": "Rashid Colony, Lakhnawali Rd, near by Madina Masjid, Surajpur, Greater Noida, Uttar Pradesh 201306",
     "businessHours": {
       "en": "Monday to Saturday: 9:30 AM – 6:30 PM (IST)\nSunday: Closed (Emergency on-call support)",
       "hi": "सोमवार से शनिवार: सुबह 9:30 बजे से शाम 6:30 बजे तक\nरविवार: बंद (आपातकालीन ऑन-कॉल सहायता उपलब्ध)",
       "hinglish": "Monday se Saturday: 9:30 AM se 6:30 PM tak\nSunday: Closed (Emergency support available)"
     },
-    "googleMapsUrl": "https://maps.google.com/?q=Infotech+Software+SMS+Noida"
+    "googleMapsUrl": "https://maps.app.goo.gl/dVErbskbWzrXAZit5"
   },
   "botConfig": {
     "welcomeMessage": {
@@ -605,6 +605,21 @@
       "source": "whatsapp",
       "createdAt": "2026-09-10T02:08:03.693Z",
       "updatedAt": "2026-09-10T02:08:03.693Z"
+    },
+    {
+      "id": "LEAD-1019",
+      "name": "Rohan Verma",
+      "mobile": "919999999002",
+      "businessName": "Verma Retail Mart",
+      "serviceRequired": "Software: Billing & Invoicing Software",
+      "requirements": "Users: 3 counters | Notes: Need thermal printer and barcode scanner",
+      "usersCount": "3 counters",
+      "budget": "",
+      "status": "New",
+      "notes": "",
+      "source": "whatsapp",
+      "createdAt": "2026-09-10T07:29:52.096Z",
+      "updatedAt": "2026-09-10T07:29:52.096Z"
     }
   ],
   "tickets": [
@@ -802,6 +817,19 @@
       "adminNotes": "",
       "createdAt": "2026-09-10T02:08:03.719Z",
       "updatedAt": "2026-09-10T02:08:03.719Z"
+    },
+    {
+      "id": "TICK-1016",
+      "ticketNumber": "TICK-1016",
+      "customerName": "Anil Kumar",
+      "customerPhone": "919999999006",
+      "category": "General Support",
+      "problemDescription": "Cannot connect to SMS API gateway from Python script",
+      "priority": "Medium",
+      "status": "Open",
+      "adminNotes": "",
+      "createdAt": "2026-09-10T07:29:52.125Z",
+      "updatedAt": "2026-09-10T07:29:52.125Z"
     }
   ],
   "conversations": {
@@ -926,7 +954,7 @@
       "lastMessage": "",
       "lastMessageAt": "2026-09-09T21:48:37.823Z",
       "createdAt": "2026-09-09T21:48:37.823Z",
-      "updatedAt": "2026-09-10T02:08:03.773Z"
+      "updatedAt": "2026-09-10T07:29:52.143Z"
     },
     "919999999009": {
       "phone": "919999999009",
@@ -961,9 +989,9 @@
       "flowState": "IDLE",
       "flowData": {},
       "humanAgentTakeover": false,
-      "unreadCount": 0,
+      "unreadCount": 3,
       "lastMessage": "🏢 *Infotech Software SMS - Our Services:*\n\n💻 *Software Solutions:*\n• *ERP Software Solutions*: Comprehensive Enterprise Resource Planning for manufacturing, inventory & finance.\n• *CRM Software*: Customer Relationship Management with automated lead capturing and sales pipeline.\n• *GST Billing & Invoicing Software*: Fast, user-friendly billing software for retail shops, wholesalers, and distributors.\n• *School & Hospital Management Systems*: Dedicated ERP solutions for educational institutes, clinics, and multi-specialty hospitals.\n• *Custom Web & Mobile App Development*: Tailor-made software, responsive web portals, and Android/iOS apps built to your exact specs.\n\n📲 *Enterprise SMS & Messaging:*\n• *Promotional SMS*: High-speed bulk SMS delivery for marketing offers, festive sales, and promotions.\n• *Transactional SMS*: Instant delivery 24 hours a day for order confirmations, booking receipts, and account alerts.\n• *OTP SMS Service*: Ultra-fast 2 to 4-second delivery for login authentications, passwords, and verifications.\n• *Bulk SMS Gateway & Portal*: Feature-rich web dashboard and desktop software to upload Excel files and blast SMS effortlessly.\n• *SMS API & WhatsApp API Integration*: Developer-friendly REST API for seamless integration with any website, CRM, or billing software.\n\n📌 *Next Steps:*\nReply *2* for Software Solutions Enquiry\nReply *3* for SMS Services & Packages\nReply *5* to Get a Custom Quote\nReply *0* for Main Menu",
-      "lastMessageAt": "2026-09-10T02:08:07.003Z",
+      "lastMessageAt": "2026-09-10T07:29:55.406Z",
       "createdAt": "2026-09-09T21:50:18.424Z",
       "updatedAt": "2026-09-10T01:15:48.987Z"
     }
@@ -1720,8 +1748,88 @@
       "messageType": "text",
       "rawPayload": null,
       "timestamp": "2026-09-10T02:08:07.003Z"
+    },
+    {
+      "id": "msg_1789018251972_dkc6vy",
+      "conversationPhone": "919876543210",
+      "direction": "inbound",
+      "senderType": "customer",
+      "text": "1",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T05:30:51.972Z"
+    },
+    {
+      "id": "msg_1789018251984_md9eo9",
+      "conversationPhone": "919876543210",
+      "direction": "outbound",
+      "senderType": "bot",
+      "text": "🏢 *Infotech Software SMS - Our Services:*\n\n💻 *Software Solutions:*\n• *ERP Software Solutions*: Comprehensive Enterprise Resource Planning for manufacturing, inventory & finance.\n• *CRM Software*: Customer Relationship Management with automated lead capturing and sales pipeline.\n• *GST Billing & Invoicing Software*: Fast, user-friendly billing software for retail shops, wholesalers, and distributors.\n• *School & Hospital Management Systems*: Dedicated ERP solutions for educational institutes, clinics, and multi-specialty hospitals.\n• *Custom Web & Mobile App Development*: Tailor-made software, responsive web portals, and Android/iOS apps built to your exact specs.\n\n📲 *Enterprise SMS & Messaging:*\n• *Promotional SMS*: High-speed bulk SMS delivery for marketing offers, festive sales, and promotions.\n• *Transactional SMS*: Instant delivery 24 hours a day for order confirmations, booking receipts, and account alerts.\n• *OTP SMS Service*: Ultra-fast 2 to 4-second delivery for login authentications, passwords, and verifications.\n• *Bulk SMS Gateway & Portal*: Feature-rich web dashboard and desktop software to upload Excel files and blast SMS effortlessly.\n• *SMS API & WhatsApp API Integration*: Developer-friendly REST API for seamless integration with any website, CRM, or billing software.\n\n📌 *Next Steps:*\nReply *2* for Software Solutions Enquiry\nReply *3* for SMS Services & Packages\nReply *5* to Get a Custom Quote\nReply *0* for Main Menu",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T05:30:51.984Z"
+    },
+    {
+      "id": "msg_1789024793380_wr14sv",
+      "conversationPhone": "919876543210",
+      "direction": "inbound",
+      "senderType": "customer",
+      "text": "1",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T07:19:53.380Z"
+    },
+    {
+      "id": "msg_1789024793394_ov9emk",
+      "conversationPhone": "919876543210",
+      "direction": "outbound",
+      "senderType": "bot",
+      "text": "🏢 *Infotech Software SMS - Our Services:*\n\n💻 *Software Solutions:*\n• *ERP Software Solutions*: Comprehensive Enterprise Resource Planning for manufacturing, inventory & finance.\n• *CRM Software*: Customer Relationship Management with automated lead capturing and sales pipeline.\n• *GST Billing & Invoicing Software*: Fast, user-friendly billing software for retail shops, wholesalers, and distributors.\n• *School & Hospital Management Systems*: Dedicated ERP solutions for educational institutes, clinics, and multi-specialty hospitals.\n• *Custom Web & Mobile App Development*: Tailor-made software, responsive web portals, and Android/iOS apps built to your exact specs.\n\n📲 *Enterprise SMS & Messaging:*\n• *Promotional SMS*: High-speed bulk SMS delivery for marketing offers, festive sales, and promotions.\n• *Transactional SMS*: Instant delivery 24 hours a day for order confirmations, booking receipts, and account alerts.\n• *OTP SMS Service*: Ultra-fast 2 to 4-second delivery for login authentications, passwords, and verifications.\n• *Bulk SMS Gateway & Portal*: Feature-rich web dashboard and desktop software to upload Excel files and blast SMS effortlessly.\n• *SMS API & WhatsApp API Integration*: Developer-friendly REST API for seamless integration with any website, CRM, or billing software.\n\n📌 *Next Steps:*\nReply *2* for Software Solutions Enquiry\nReply *3* for SMS Services & Packages\nReply *5* to Get a Custom Quote\nReply *0* for Main Menu",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T07:19:53.394Z"
+    },
+    {
+      "id": "msg_1789025288707_hdha3y",
+      "conversationPhone": "919876543210",
+      "direction": "inbound",
+      "senderType": "customer",
+      "text": "1",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T07:28:08.707Z"
+    },
+    {
+      "id": "msg_1789025288712_5qrzmo",
+      "conversationPhone": "919876543210",
+      "direction": "outbound",
+      "senderType": "bot",
+      "text": "🏢 *Infotech Software SMS - Our Services:*\n\n💻 *Software Solutions:*\n• *ERP Software Solutions*: Comprehensive Enterprise Resource Planning for manufacturing, inventory & finance.\n• *CRM Software*: Customer Relationship Management with automated lead capturing and sales pipeline.\n• *GST Billing & Invoicing Software*: Fast, user-friendly billing software for retail shops, wholesalers, and distributors.\n• *School & Hospital Management Systems*: Dedicated ERP solutions for educational institutes, clinics, and multi-specialty hospitals.\n• *Custom Web & Mobile App Development*: Tailor-made software, responsive web portals, and Android/iOS apps built to your exact specs.\n\n📲 *Enterprise SMS & Messaging:*\n• *Promotional SMS*: High-speed bulk SMS delivery for marketing offers, festive sales, and promotions.\n• *Transactional SMS*: Instant delivery 24 hours a day for order confirmations, booking receipts, and account alerts.\n• *OTP SMS Service*: Ultra-fast 2 to 4-second delivery for login authentications, passwords, and verifications.\n• *Bulk SMS Gateway & Portal*: Feature-rich web dashboard and desktop software to upload Excel files and blast SMS effortlessly.\n• *SMS API & WhatsApp API Integration*: Developer-friendly REST API for seamless integration with any website, CRM, or billing software.\n\n📌 *Next Steps:*\nReply *2* for Software Solutions Enquiry\nReply *3* for SMS Services & Packages\nReply *5* to Get a Custom Quote\nReply *0* for Main Menu",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T07:28:08.712Z"
+    },
+    {
+      "id": "msg_1789025395394_wlsjel",
+      "conversationPhone": "919876543210",
+      "direction": "inbound",
+      "senderType": "customer",
+      "text": "1",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T07:29:55.394Z"
+    },
+    {
+      "id": "msg_1789025395406_a4o19w",
+      "conversationPhone": "919876543210",
+      "direction": "outbound",
+      "senderType": "bot",
+      "text": "🏢 *Infotech Software SMS - Our Services:*\n\n💻 *Software Solutions:*\n• *ERP Software Solutions*: Comprehensive Enterprise Resource Planning for manufacturing, inventory & finance.\n• *CRM Software*: Customer Relationship Management with automated lead capturing and sales pipeline.\n• *GST Billing & Invoicing Software*: Fast, user-friendly billing software for retail shops, wholesalers, and distributors.\n• *School & Hospital Management Systems*: Dedicated ERP solutions for educational institutes, clinics, and multi-specialty hospitals.\n• *Custom Web & Mobile App Development*: Tailor-made software, responsive web portals, and Android/iOS apps built to your exact specs.\n\n📲 *Enterprise SMS & Messaging:*\n• *Promotional SMS*: High-speed bulk SMS delivery for marketing offers, festive sales, and promotions.\n• *Transactional SMS*: Instant delivery 24 hours a day for order confirmations, booking receipts, and account alerts.\n• *OTP SMS Service*: Ultra-fast 2 to 4-second delivery for login authentications, passwords, and verifications.\n• *Bulk SMS Gateway & Portal*: Feature-rich web dashboard and desktop software to upload Excel files and blast SMS effortlessly.\n• *SMS API & WhatsApp API Integration*: Developer-friendly REST API for seamless integration with any website, CRM, or billing software.\n\n📌 *Next Steps:*\nReply *2* for Software Solutions Enquiry\nReply *3* for SMS Services & Packages\nReply *5* to Get a Custom Quote\nReply *0* for Main Menu",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T07:29:55.406Z"
     }
   ],
-  "leadCounter": 1018,
-  "ticketCounter": 1015
+  "leadCounter": 1019,
+  "ticketCounter": 1016
 }

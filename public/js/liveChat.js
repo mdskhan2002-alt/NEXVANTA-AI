@@ -244,20 +244,44 @@ function formatWhatsAppText(text) {
     .replace(/`(.*?)`/g, '<code class="bg-slate-100 px-1 rounded text-slate-800 font-mono">$1</code>');
 }
 
-// Socket listener for new messages while inside live chat tab
-if (typeof io !== 'undefined') {
-  document.addEventListener('DOMContentLoaded', () => {
-    if (socket) {
-      socket.on('new_message', (msg) => {
-        if (msg.conversationPhone === activeChatPhone) {
-          loadMessagesForActiveChat(activeChatPhone);
-        }
-        loadConversationsList();
-      });
+// Socket listener & polling fallback for new messages while inside live chat tab
+let liveChatPollingTimer = null;
 
-      socket.on('conversation_updated', () => {
-        loadConversationsList();
-      });
+function startLiveChatPolling() {
+  if (liveChatPollingTimer) return;
+  liveChatPollingTimer = setInterval(() => {
+    if (typeof currentTab !== 'undefined' && currentTab === 'livechat' && document.visibilityState === 'visible') {
+      loadConversationsList();
+      if (activeChatPhone) {
+        loadMessagesForActiveChat(activeChatPhone);
+      }
     }
-  });
+  }, 4000);
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (typeof io !== 'undefined' && typeof socket !== 'undefined' && socket) {
+    socket.on('new_message', (msg) => {
+      if (msg.conversationPhone === activeChatPhone) {
+        loadMessagesForActiveChat(activeChatPhone);
+      }
+      loadConversationsList();
+    });
+
+    socket.on('conversation_updated', () => {
+      loadConversationsList();
+    });
+
+    socket.on('disconnect', () => {
+      startLiveChatPolling();
+    });
+
+    socket.on('connect_error', () => {
+      startLiveChatPolling();
+    });
+  } else {
+    // If Socket.io is not active (e.g. Vercel serverless), enable polling
+    startLiveChatPolling();
+  }
+});
+
