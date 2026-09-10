@@ -620,6 +620,92 @@
       "source": "whatsapp",
       "createdAt": "2026-09-10T07:29:52.096Z",
       "updatedAt": "2026-09-10T07:29:52.096Z"
+    },
+    {
+      "id": "LEAD-1020",
+      "name": "Vikram Malhotra",
+      "mobile": "919111222333",
+      "businessName": "Malhotra Textiles",
+      "serviceRequired": "Software: Custom ERP Software",
+      "requirements": "Users: 15-25 | Notes: Need inventory and GST invoicing",
+      "usersCount": "15-25",
+      "budget": "",
+      "status": "New",
+      "source": "whatsapp",
+      "notes": "",
+      "createdAt": "2026-09-10T08:51:59.958453+00:00"
+    },
+    {
+      "id": "LEAD-1021",
+      "name": "Vikram Malhotra",
+      "mobile": "919111222333",
+      "businessName": "Malhotra Textiles",
+      "serviceRequired": "Software: Custom ERP Software",
+      "requirements": "Users: 15-25 | Notes: Need inventory and GST invoicing",
+      "usersCount": "15-25",
+      "budget": "",
+      "status": "New",
+      "source": "whatsapp",
+      "notes": "",
+      "createdAt": "2026-09-10T08:52:45.731475+00:00"
+    },
+    {
+      "id": "LEAD-1022",
+      "name": "Rohan Verma",
+      "mobile": "919999999002",
+      "businessName": "Verma Retail Mart",
+      "serviceRequired": "Software: Billing & Invoicing Software",
+      "requirements": "Users: 3 counters | Notes: Need thermal printer and barcode scanner",
+      "usersCount": "3 counters",
+      "budget": "",
+      "status": "New",
+      "notes": "",
+      "source": "whatsapp",
+      "createdAt": "2026-09-10T08:52:58.005Z",
+      "updatedAt": "2026-09-10T08:52:58.005Z"
+    },
+    {
+      "id": "LEAD-1023",
+      "name": "Python Tester",
+      "mobile": "919999888877",
+      "businessName": "Python Tech Corp",
+      "serviceRequired": "Software: Custom ERP & CRM",
+      "requirements": "Users: 10-20 | Notes: Automated testing suite",
+      "usersCount": "10-20",
+      "budget": "",
+      "status": "New",
+      "source": "whatsapp",
+      "notes": "",
+      "createdAt": "2026-09-10T08:54:52.744298+00:00"
+    },
+    {
+      "id": "LEAD-1024",
+      "name": "Vikram Malhotra",
+      "mobile": "919111222333",
+      "businessName": "Malhotra Textiles",
+      "serviceRequired": "Software: Custom ERP Software",
+      "requirements": "Users: 15-25 | Notes: Need inventory and GST invoicing",
+      "usersCount": "15-25",
+      "budget": "",
+      "status": "New",
+      "source": "whatsapp",
+      "notes": "",
+      "createdAt": "2026-09-10T08:57:04.566251+00:00"
+    },
+    {
+      "id": "LEAD-1025",
+      "name": "Rohan Verma",
+      "mobile": "919999999002",
+      "businessName": "Verma Retail Mart",
+      "serviceRequired": "Software: Billing & Invoicing Software",
+      "requirements": "Users: 3 counters | Notes: Need thermal printer and barcode scanner",
+      "usersCount": "3 counters",
+      "budget": "",
+      "status": "New",
+      "notes": "",
+      "source": "whatsapp",
+      "createdAt": "2026-09-10T08:57:16.646Z",
+      "updatedAt": "2026-09-10T08:57:16.646Z"
     }
   ],
   "tickets": [
@@ -830,6 +916,44 @@
       "adminNotes": "",
       "createdAt": "2026-09-10T07:29:52.125Z",
       "updatedAt": "2026-09-10T07:29:52.125Z"
+    },
+    {
+      "id": "TICK-1017",
+      "ticketNumber": "TICK-1017",
+      "customerName": "Anil Kumar",
+      "customerPhone": "919999999006",
+      "category": "General Support",
+      "problemDescription": "Cannot connect to SMS API gateway from Python script",
+      "priority": "Medium",
+      "status": "Open",
+      "adminNotes": "",
+      "createdAt": "2026-09-10T08:52:58.055Z",
+      "updatedAt": "2026-09-10T08:52:58.055Z"
+    },
+    {
+      "id": "tkt_a2b39039",
+      "ticketNumber": "TICK-1018",
+      "customerName": "Aarav Sharma",
+      "customerPhone": "919999888877",
+      "problemDescription": "Cannot connect to SMS API gateway",
+      "priority": "Medium",
+      "status": "Open",
+      "assignedTo": "Unassigned",
+      "resolutionNotes": "",
+      "createdAt": "2026-09-10T08:55:01.086178+00:00"
+    },
+    {
+      "id": "TICK-1019",
+      "ticketNumber": "TICK-1019",
+      "customerName": "Anil Kumar",
+      "customerPhone": "919999999006",
+      "category": "General Support",
+      "problemDescription": "Cannot connect to SMS API gateway from Python script",
+      "priority": "Medium",
+      "status": "Open",
+      "adminNotes": "",
+      "createdAt": "2026-09-10T08:57:16.675Z",
+      "updatedAt": "2026-09-10T08:57:16.675Z"
     }
   ],
   "conversations": {
@@ -954,7 +1078,7 @@
       "lastMessage": "",
       "lastMessageAt": "2026-09-09T21:48:37.823Z",
       "createdAt": "2026-09-09T21:48:37.823Z",
-      "updatedAt": "2026-09-10T07:29:52.143Z"
+      "updatedAt": "2026-09-10T08:57:16.708Z"
     },
     "919999999009": {
       "phone": "919999999009",
@@ -989,11 +1113,71 @@
       "flowState": "IDLE",
       "flowData": {},
       "humanAgentTakeover": false,
-      "unreadCount": 3,
+      "unreadCount": 5,
       "lastMessage": "🏢 *Infotech Software SMS - Our Services:*\n\n💻 *Software Solutions:*\n• *ERP Software Solutions*: Comprehensive Enterprise Resource Planning for manufacturing, inventory & finance.\n• *CRM Software*: Customer Relationship Management with automated lead capturing and sales pipeline.\n• *GST Billing & Invoicing Software*: Fast, user-friendly billing software for retail shops, wholesalers, and distributors.\n• *School & Hospital Management Systems*: Dedicated ERP solutions for educational institutes, clinics, and multi-specialty hospitals.\n• *Custom Web & Mobile App Development*: Tailor-made software, responsive web portals, and Android/iOS apps built to your exact specs.\n\n📲 *Enterprise SMS & Messaging:*\n• *Promotional SMS*: High-speed bulk SMS delivery for marketing offers, festive sales, and promotions.\n• *Transactional SMS*: Instant delivery 24 hours a day for order confirmations, booking receipts, and account alerts.\n• *OTP SMS Service*: Ultra-fast 2 to 4-second delivery for login authentications, passwords, and verifications.\n• *Bulk SMS Gateway & Portal*: Feature-rich web dashboard and desktop software to upload Excel files and blast SMS effortlessly.\n• *SMS API & WhatsApp API Integration*: Developer-friendly REST API for seamless integration with any website, CRM, or billing software.\n\n📌 *Next Steps:*\nReply *2* for Software Solutions Enquiry\nReply *3* for SMS Services & Packages\nReply *5* to Get a Custom Quote\nReply *0* for Main Menu",
-      "lastMessageAt": "2026-09-10T07:29:55.406Z",
+      "lastMessageAt": "2026-09-10T08:57:19.364Z",
       "createdAt": "2026-09-09T21:50:18.424Z",
       "updatedAt": "2026-09-10T01:15:48.987Z"
+    },
+    "919000111222": {
+      "phone": "919000111222",
+      "name": "",
+      "language": "en",
+      "flowState": "IDLE",
+      "flowData": {},
+      "humanAgentTakeover": false,
+      "unreadCount": 0,
+      "lastMessage": "",
+      "lastMessageAt": "2026-09-10T08:51:59.608666+00:00",
+      "createdAt": "2026-09-10T08:51:59.608666+00:00"
+    },
+    "918888777766": {
+      "phone": "918888777766",
+      "name": "Test Customer",
+      "language": "en",
+      "flowState": "IDLE",
+      "flowData": {},
+      "humanAgentTakeover": false,
+      "unreadCount": 3,
+      "lastMessage": "🌟 Welcome to *Infotech Software SMS*!\n\nThank you for contacting us. How can we help you today?\n\nPlease select an option:\n\n1️⃣ Our Services\n2️⃣ Software Solutions\n3️⃣ SMS Services\n4️⃣ Pricing & Plans\n5️⃣ Get a Quote\n6️⃣ Customer Support\n7️⃣ Contact Us\n8️⃣ Talk to a Human\n\n_(Reply with a number 1-8 or describe what you need in English, Hindi, or Hinglish!)_",
+      "lastMessageAt": "2026-09-10T08:57:04.447036+00:00",
+      "createdAt": "2026-09-10T08:51:59.668665+00:00"
+    },
+    "919111222333": {
+      "phone": "919111222333",
+      "name": "",
+      "language": "en",
+      "flowState": "IDLE",
+      "flowData": {},
+      "humanAgentTakeover": false,
+      "unreadCount": 0,
+      "lastMessage": "",
+      "lastMessageAt": "2026-09-10T08:51:59.714467+00:00",
+      "createdAt": "2026-09-10T08:51:59.714467+00:00"
+    },
+    "919999888877": {
+      "phone": "919999888877",
+      "name": "Client Tester",
+      "language": "en",
+      "flowState": "IDLE",
+      "flowData": {},
+      "humanAgentTakeover": false,
+      "unreadCount": 16,
+      "lastMessage": "🎫 *Support Ticket Created Successfully!*\n\n• *Ticket Number:* *TICK-1018*\n• *Status:* Open\n\nOur technical support team has been notified and will resolve your issue promptly.\n\nType *0* or *Menu* to return to the main menu.",
+      "lastMessageAt": "2026-09-10T08:55:01.151869+00:00",
+      "createdAt": "2026-09-10T08:54:17.497418+00:00"
+    },
+    "919999111222": {
+      "phone": "919999111222",
+      "name": "WhatsApp User",
+      "language": "en",
+      "flowState": "IDLE",
+      "flowData": {},
+      "humanAgentTakeover": false,
+      "unreadCount": 1,
+      "lastMessage": "🌟 Welcome to *Infotech Software SMS*!\n\nThank you for contacting us. How can we help you today?\n\nPlease select an option:\n\n1️⃣ Our Services\n2️⃣ Software Solutions\n3️⃣ SMS Services\n4️⃣ Pricing & Plans\n5️⃣ Get a Quote\n6️⃣ Customer Support\n7️⃣ Contact Us\n8️⃣ Talk to a Human\n\n_(Reply with a number 1-8 or describe what you need in English, Hindi, or Hinglish!)_",
+      "lastMessageAt": "2026-09-10T08:55:10.231213+00:00",
+      "createdAt": "2026-09-10T08:55:07.962064+00:00"
     }
   },
   "messages": [
@@ -1828,8 +2012,456 @@
       "messageType": "text",
       "rawPayload": null,
       "timestamp": "2026-09-10T07:29:55.406Z"
+    },
+    {
+      "id": "msg_1789030319667_823e6a",
+      "conversationPhone": "918888777766",
+      "direction": "inbound",
+      "senderType": "customer",
+      "text": "Hello, send main menu",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:51:59.667871+00:00"
+    },
+    {
+      "id": "msg_1789030319701_cef3d6",
+      "conversationPhone": "918888777766",
+      "direction": "outbound",
+      "senderType": "bot",
+      "text": "🌟 Welcome to *Infotech Software SMS*!\n\nThank you for contacting us. How can we help you today?\n\nPlease select an option:\n\n1️⃣ Our Services\n2️⃣ Software Solutions\n3️⃣ SMS Services\n4️⃣ Pricing & Plans\n5️⃣ Get a Quote\n6️⃣ Customer Support\n7️⃣ Contact Us\n8️⃣ Talk to a Human\n\n_(Reply with a number 1-8 or describe what you need in English, Hindi, or Hinglish!)_",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:51:59.701158+00:00"
+    },
+    {
+      "id": "msg_1789030365580_6a3536",
+      "conversationPhone": "918888777766",
+      "direction": "inbound",
+      "senderType": "customer",
+      "text": "Hello, send main menu",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:52:45.580513+00:00"
+    },
+    {
+      "id": "msg_1789030365596_77cfde",
+      "conversationPhone": "918888777766",
+      "direction": "outbound",
+      "senderType": "bot",
+      "text": "🌟 Welcome to *Infotech Software SMS*!\n\nThank you for contacting us. How can we help you today?\n\nPlease select an option:\n\n1️⃣ Our Services\n2️⃣ Software Solutions\n3️⃣ SMS Services\n4️⃣ Pricing & Plans\n5️⃣ Get a Quote\n6️⃣ Customer Support\n7️⃣ Contact Us\n8️⃣ Talk to a Human\n\n_(Reply with a number 1-8 or describe what you need in English, Hindi, or Hinglish!)_",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:52:45.596268+00:00"
+    },
+    {
+      "id": "msg_1789030381688_fpd7nh",
+      "conversationPhone": "919876543210",
+      "direction": "inbound",
+      "senderType": "customer",
+      "text": "1",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:53:01.688Z"
+    },
+    {
+      "id": "msg_1789030381703_wv37ze",
+      "conversationPhone": "919876543210",
+      "direction": "outbound",
+      "senderType": "bot",
+      "text": "🏢 *Infotech Software SMS - Our Services:*\n\n💻 *Software Solutions:*\n• *ERP Software Solutions*: Comprehensive Enterprise Resource Planning for manufacturing, inventory & finance.\n• *CRM Software*: Customer Relationship Management with automated lead capturing and sales pipeline.\n• *GST Billing & Invoicing Software*: Fast, user-friendly billing software for retail shops, wholesalers, and distributors.\n• *School & Hospital Management Systems*: Dedicated ERP solutions for educational institutes, clinics, and multi-specialty hospitals.\n• *Custom Web & Mobile App Development*: Tailor-made software, responsive web portals, and Android/iOS apps built to your exact specs.\n\n📲 *Enterprise SMS & Messaging:*\n• *Promotional SMS*: High-speed bulk SMS delivery for marketing offers, festive sales, and promotions.\n• *Transactional SMS*: Instant delivery 24 hours a day for order confirmations, booking receipts, and account alerts.\n• *OTP SMS Service*: Ultra-fast 2 to 4-second delivery for login authentications, passwords, and verifications.\n• *Bulk SMS Gateway & Portal*: Feature-rich web dashboard and desktop software to upload Excel files and blast SMS effortlessly.\n• *SMS API & WhatsApp API Integration*: Developer-friendly REST API for seamless integration with any website, CRM, or billing software.\n\n📌 *Next Steps:*\nReply *2* for Software Solutions Enquiry\nReply *3* for SMS Services & Packages\nReply *5* to Get a Custom Quote\nReply *0* for Main Menu",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:53:01.703Z"
+    },
+    {
+      "id": "msg_1789030459587_199e1b",
+      "conversationPhone": "919999888877",
+      "direction": "inbound",
+      "senderType": "customer",
+      "text": "menu",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:54:19.587605+00:00"
+    },
+    {
+      "id": "msg_1789030459619_60abc6",
+      "conversationPhone": "919999888877",
+      "direction": "outbound",
+      "senderType": "bot",
+      "text": "🌟 Welcome to *Infotech Software SMS*!\n\nThank you for contacting us. How can we help you today?\n\nPlease select an option:\n\n1️⃣ Our Services\n2️⃣ Software Solutions\n3️⃣ SMS Services\n4️⃣ Pricing & Plans\n5️⃣ Get a Quote\n6️⃣ Customer Support\n7️⃣ Contact Us\n8️⃣ Talk to a Human\n\n_(Reply with a number 1-8 or describe what you need in English, Hindi, or Hinglish!)_",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:54:19.619896+00:00"
+    },
+    {
+      "id": "msg_1789030461670_ee6d08",
+      "conversationPhone": "919999888877",
+      "direction": "inbound",
+      "senderType": "customer",
+      "text": "1",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:54:21.670855+00:00"
+    },
+    {
+      "id": "msg_1789030461683_177bd8",
+      "conversationPhone": "919999888877",
+      "direction": "outbound",
+      "senderType": "bot",
+      "text": "🏢 *Infotech Software SMS - Our Services:*\n\n💻 *Software Solutions:*\n• *ERP Software Solutions*: Comprehensive Enterprise Resource Planning for manufacturing, inventory & finance.\n• *CRM Software*: Customer Relationship Management with automated lead capturing and sales pipeline.\n• *GST Billing & Invoicing Software*: Fast, user-friendly billing software for retail shops, wholesalers, and distributors.\n• *School & Hospital Management Systems*: Dedicated ERP solutions for educational institutes, clinics, and multi-specialty hospitals.\n• *Custom Web & Mobile App Development*: Tailor-made software, responsive web portals, and Android/iOS apps built to your exact specs.\n\n📲 *Enterprise SMS & Messaging:*\n• *Promotional SMS*: High-speed bulk SMS delivery for marketing offers, festive sales, and promotions.\n• *Transactional SMS*: Instant delivery 24 hours a day for order confirmations, booking receipts, and account alerts.\n• *OTP SMS Service*: Ultra-fast 2 to 4-second delivery for login authentications, passwords, and verifications.\n• *Bulk SMS Gateway & Portal*: Feature-rich web dashboard and desktop software to upload Excel files and blast SMS effortlessly.\n• *SMS API & WhatsApp API Integration*: Developer-friendly REST API for seamless integration with any website, CRM, or billing software.\n\n📌 *Next Steps:*\nReply *2* for Software Solutions Enquiry\nReply *3* for SMS Services & Packages\nReply *5* to Get a Custom Quote\nReply *0* for Main Menu",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:54:21.683003+00:00"
+    },
+    {
+      "id": "msg_1789030465800_8c2ff0",
+      "conversationPhone": "919999888877",
+      "direction": "inbound",
+      "senderType": "customer",
+      "text": "4",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:54:25.800092+00:00"
+    },
+    {
+      "id": "msg_1789030465815_269b6d",
+      "conversationPhone": "919999888877",
+      "direction": "outbound",
+      "senderType": "bot",
+      "text": "💰 *Infotech Software SMS - Verified Pricing & Plans:*\n\n📲 *SMS Packages:*\n• *SMS Starter Pack*: ₹0.22 / SMS (1 Year)\n• *SMS Business Pack*: ₹0.18 / SMS (1 Year)\n• *SMS Enterprise Pack*: ₹0.15 / SMS (Unlimited / Lifetime)\n\n💻 *Software Solutions:*\n• *GST Billing Software (Single User)*: ₹6,999 / year (1 Year (Renewal: ₹2,499/yr))\n• *GST Billing Software (Multi-User Lifetime)*: ₹14,999 one-time (Lifetime License)\n• *Custom ERP / CRM / Custom Software*: Starting from ₹25,000 (Custom Scope & Milestone)\n\n💡 *Note:* Bulk discounts available for large volumes & enterprise projects.\n\nReply *5* to Get a Custom Quote\nReply *8* to Talk to a Sales Executive\nReply *0* for Main Menu",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:54:25.815680+00:00"
+    },
+    {
+      "id": "msg_1789030469938_e7c133",
+      "conversationPhone": "919999888877",
+      "direction": "inbound",
+      "senderType": "customer",
+      "text": "7",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:54:29.938769+00:00"
+    },
+    {
+      "id": "msg_1789030469948_bf66fa",
+      "conversationPhone": "919999888877",
+      "direction": "outbound",
+      "senderType": "bot",
+      "text": "📍 *Infotech Software SMS - Verified Contact Details:*\n\n🏢 *Head Office Address:*\nRashid Colony, Lakhnawali Rd, near by Madina Masjid, Surajpur, Greater Noida, Uttar Pradesh 201306\n\n📞 *Phone:* 7701921073 / 7564872922\n💬 *WhatsApp:* +91 98765 43210\n✉️ *Email:* mdskhan2002@gmail.com\n🌐 *Website:* https://www.infotechsoftwaresms.com\n⏰ *Business Hours:*\nMonday to Saturday: 9:30 AM – 6:30 PM (IST)\nSunday: Closed (Emergency on-call support)\n\n🗺️ *Google Maps Location:*\nhttps://maps.app.goo.gl/dVErbskbWzrXAZit5\n\nReply *0* or *Menu* to return to the main menu.",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:54:29.948775+00:00"
+    },
+    {
+      "id": "msg_1789030474076_3e32ed",
+      "conversationPhone": "919999888877",
+      "direction": "inbound",
+      "senderType": "customer",
+      "text": "8",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:54:34.076958+00:00"
+    },
+    {
+      "id": "msg_1789030474101_ff744b",
+      "conversationPhone": "919999888877",
+      "direction": "outbound",
+      "senderType": "bot",
+      "text": "Connecting you with our support executive now. Our team has been notified and will be with you shortly! 👨‍💼",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:54:34.101372+00:00"
+    },
+    {
+      "id": "msg_1789030478199_15e0cc",
+      "conversationPhone": "919999888877",
+      "direction": "inbound",
+      "senderType": "customer",
+      "text": "2",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:54:38.199034+00:00"
+    },
+    {
+      "id": "msg_1789030478224_cddb18",
+      "conversationPhone": "919999888877",
+      "direction": "outbound",
+      "senderType": "bot",
+      "text": "💻 *Software Solutions Enquiry*\n\nWe build powerful custom software tailored to your business needs!\n\nPlease tell us your *Full Name*:",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:54:38.224694+00:00"
+    },
+    {
+      "id": "msg_1789030480280_44fec3",
+      "conversationPhone": "919999888877",
+      "direction": "inbound",
+      "senderType": "customer",
+      "text": "Python Tester",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:54:40.280050+00:00"
+    },
+    {
+      "id": "msg_1789030480303_05ef77",
+      "conversationPhone": "919999888877",
+      "direction": "outbound",
+      "senderType": "bot",
+      "text": "Thank you, Python Tester! What is your *Business or Company Name*?",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:54:40.303589+00:00"
+    },
+    {
+      "id": "msg_1789030482352_c9945a",
+      "conversationPhone": "919999888877",
+      "direction": "inbound",
+      "senderType": "customer",
+      "text": "Python Tech Corp",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:54:42.352436+00:00"
+    },
+    {
+      "id": "msg_1789030482375_aa1bb3",
+      "conversationPhone": "919999888877",
+      "direction": "outbound",
+      "senderType": "bot",
+      "text": "Please provide your contact *Mobile Number* (or reply 'same' if this WhatsApp number is preferred):",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:54:42.375509+00:00"
+    },
+    {
+      "id": "msg_1789030484414_3eb884",
+      "conversationPhone": "919999888877",
+      "direction": "inbound",
+      "senderType": "customer",
+      "text": "919999888877",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:54:44.414104+00:00"
+    },
+    {
+      "id": "msg_1789030484440_247711",
+      "conversationPhone": "919999888877",
+      "direction": "outbound",
+      "senderType": "bot",
+      "text": "What type of software do you need?\n(e.g., ERP, CRM, Billing & Invoicing, School/Hospital ERP, Mobile App, or Custom Web Application):",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:54:44.440913+00:00"
+    },
+    {
+      "id": "msg_1789030486494_5b06be",
+      "conversationPhone": "919999888877",
+      "direction": "inbound",
+      "senderType": "customer",
+      "text": "Custom ERP & CRM",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:54:46.494308+00:00"
+    },
+    {
+      "id": "msg_1789030486523_5e8d8b",
+      "conversationPhone": "919999888877",
+      "direction": "outbound",
+      "senderType": "bot",
+      "text": "Approximately how many *users or branches* will use the software? (e.g., 1-5, 10-20, or Unlimited):",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:54:46.523135+00:00"
+    },
+    {
+      "id": "msg_1789030488576_7f774e",
+      "conversationPhone": "919999888877",
+      "direction": "inbound",
+      "senderType": "customer",
+      "text": "10-20",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:54:48.576480+00:00"
+    },
+    {
+      "id": "msg_1789030488602_1f73d4",
+      "conversationPhone": "919999888877",
+      "direction": "outbound",
+      "senderType": "bot",
+      "text": "Any special requirements, integrations, or specific features? (or reply 'None'):",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:54:48.602891+00:00"
+    },
+    {
+      "id": "msg_1789030490639_75385c",
+      "conversationPhone": "919999888877",
+      "direction": "inbound",
+      "senderType": "customer",
+      "text": "Automated testing suite",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:54:50.639225+00:00"
+    },
+    {
+      "id": "msg_1789030490672_6e6e2a",
+      "conversationPhone": "919999888877",
+      "direction": "outbound",
+      "senderType": "bot",
+      "text": "📋 *Please verify your details:*\n\n• *Name:* Python Tester\n• *Business:* Python Tech Corp\n• *Mobile:* 919999888877\n• *Software:* Custom ERP & CRM\n• *Users:* 10-20\n• *Requirements:* Automated testing suite\n\nReply *1* to Confirm & Submit\nReply *2* to Cancel / Restart",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:54:50.671998+00:00"
+    },
+    {
+      "id": "msg_1789030492733_f29750",
+      "conversationPhone": "919999888877",
+      "direction": "inbound",
+      "senderType": "customer",
+      "text": "1",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:54:52.733678+00:00"
+    },
+    {
+      "id": "msg_1789030492767_268332",
+      "conversationPhone": "919999888877",
+      "direction": "outbound",
+      "senderType": "bot",
+      "text": "✅ *Thank you, Python Tester!* Your software enquiry (Ref: *LEAD-1023*) has been successfully received.\n\nOur senior software consultant will connect with you shortly.\n\nType *0* or *Menu* to return to the main menu.",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:54:52.767843+00:00"
+    },
+    {
+      "id": "msg_1789030496907_13310d",
+      "conversationPhone": "919999888877",
+      "direction": "inbound",
+      "senderType": "customer",
+      "text": "6",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:54:56.907615+00:00"
+    },
+    {
+      "id": "msg_1789030496932_dd2a39",
+      "conversationPhone": "919999888877",
+      "direction": "outbound",
+      "senderType": "bot",
+      "text": "🛠️ *Customer Support Desk*\n\nWe are here to assist you with any technical or account queries.\n\nPlease enter your *Name*:",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:54:56.932326+00:00"
+    },
+    {
+      "id": "msg_1789030498982_661459",
+      "conversationPhone": "919999888877",
+      "direction": "inbound",
+      "senderType": "customer",
+      "text": "Aarav Sharma",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:54:58.982311+00:00"
+    },
+    {
+      "id": "msg_1789030499012_34bbe2",
+      "conversationPhone": "919999888877",
+      "direction": "outbound",
+      "senderType": "bot",
+      "text": "Thank you, Aarav Sharma! Please describe your *problem or issue in detail*:",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:54:59.012862+00:00"
+    },
+    {
+      "id": "msg_1789030501063_d4fcfa",
+      "conversationPhone": "919999888877",
+      "direction": "inbound",
+      "senderType": "customer",
+      "text": "Cannot connect to SMS API gateway",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:55:01.063867+00:00"
+    },
+    {
+      "id": "msg_1789030501151_6afe6c",
+      "conversationPhone": "919999888877",
+      "direction": "outbound",
+      "senderType": "bot",
+      "text": "🎫 *Support Ticket Created Successfully!*\n\n• *Ticket Number:* *TICK-1018*\n• *Status:* Open\n\nOur technical support team has been notified and will resolve your issue promptly.\n\nType *0* or *Menu* to return to the main menu.",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:55:01.151869+00:00"
+    },
+    {
+      "id": "msg_1789030507961_fc290c",
+      "conversationPhone": "919999111222",
+      "direction": "inbound",
+      "senderType": "customer",
+      "text": "Hi from Meta",
+      "messageType": "text",
+      "rawPayload": {
+        "from": "919999111222",
+        "id": "wamid.HBgL919999111222==",
+        "timestamp": "1720000000",
+        "text": {
+          "body": "Hi from Meta"
+        },
+        "type": "text"
+      },
+      "timestamp": "2026-09-10T08:55:07.961945+00:00"
+    },
+    {
+      "id": "msg_1789030510231_38a6a4",
+      "conversationPhone": "919999111222",
+      "direction": "outbound",
+      "senderType": "bot",
+      "text": "🌟 Welcome to *Infotech Software SMS*!\n\nThank you for contacting us. How can we help you today?\n\nPlease select an option:\n\n1️⃣ Our Services\n2️⃣ Software Solutions\n3️⃣ SMS Services\n4️⃣ Pricing & Plans\n5️⃣ Get a Quote\n6️⃣ Customer Support\n7️⃣ Contact Us\n8️⃣ Talk to a Human\n\n_(Reply with a number 1-8 or describe what you need in English, Hindi, or Hinglish!)_",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:55:10.231213+00:00"
+    },
+    {
+      "id": "msg_1789030624432_c8199e",
+      "conversationPhone": "918888777766",
+      "direction": "inbound",
+      "senderType": "customer",
+      "text": "Hello, send main menu",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:57:04.432020+00:00"
+    },
+    {
+      "id": "msg_1789030624447_e37232",
+      "conversationPhone": "918888777766",
+      "direction": "outbound",
+      "senderType": "bot",
+      "text": "🌟 Welcome to *Infotech Software SMS*!\n\nThank you for contacting us. How can we help you today?\n\nPlease select an option:\n\n1️⃣ Our Services\n2️⃣ Software Solutions\n3️⃣ SMS Services\n4️⃣ Pricing & Plans\n5️⃣ Get a Quote\n6️⃣ Customer Support\n7️⃣ Contact Us\n8️⃣ Talk to a Human\n\n_(Reply with a number 1-8 or describe what you need in English, Hindi, or Hinglish!)_",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:57:04.447036+00:00"
+    },
+    {
+      "id": "msg_1789030639351_5umyq4",
+      "conversationPhone": "919876543210",
+      "direction": "inbound",
+      "senderType": "customer",
+      "text": "1",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:57:19.351Z"
+    },
+    {
+      "id": "msg_1789030639364_7skq60",
+      "conversationPhone": "919876543210",
+      "direction": "outbound",
+      "senderType": "bot",
+      "text": "🏢 *Infotech Software SMS - Our Services:*\n\n💻 *Software Solutions:*\n• *ERP Software Solutions*: Comprehensive Enterprise Resource Planning for manufacturing, inventory & finance.\n• *CRM Software*: Customer Relationship Management with automated lead capturing and sales pipeline.\n• *GST Billing & Invoicing Software*: Fast, user-friendly billing software for retail shops, wholesalers, and distributors.\n• *School & Hospital Management Systems*: Dedicated ERP solutions for educational institutes, clinics, and multi-specialty hospitals.\n• *Custom Web & Mobile App Development*: Tailor-made software, responsive web portals, and Android/iOS apps built to your exact specs.\n\n📲 *Enterprise SMS & Messaging:*\n• *Promotional SMS*: High-speed bulk SMS delivery for marketing offers, festive sales, and promotions.\n• *Transactional SMS*: Instant delivery 24 hours a day for order confirmations, booking receipts, and account alerts.\n• *OTP SMS Service*: Ultra-fast 2 to 4-second delivery for login authentications, passwords, and verifications.\n• *Bulk SMS Gateway & Portal*: Feature-rich web dashboard and desktop software to upload Excel files and blast SMS effortlessly.\n• *SMS API & WhatsApp API Integration*: Developer-friendly REST API for seamless integration with any website, CRM, or billing software.\n\n📌 *Next Steps:*\nReply *2* for Software Solutions Enquiry\nReply *3* for SMS Services & Packages\nReply *5* to Get a Custom Quote\nReply *0* for Main Menu",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-10T08:57:19.364Z"
     }
   ],
-  "leadCounter": 1019,
-  "ticketCounter": 1016
+  "leadCounter": 1025,
+  "ticketCounter": 1019
 }

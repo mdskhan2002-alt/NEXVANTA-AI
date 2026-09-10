@@ -127,11 +127,54 @@ Open your browser at:
 
 ---
 
-## ⚡ Deployment & Vercel Hosting
+## 🐍 Python Implementation & Testing Tools
 
-The project is pre-configured for instant zero-config deployment on **Vercel**:
-- Simply connect this GitHub repository in [Vercel](https://vercel.com/new).
-- Add environment variables (`META_PHONE_NUMBER_ID`, `META_ACCESS_TOKEN`, `META_VERIFY_TOKEN`).
-- Click **Deploy**!
-- For detailed instructions and CLI deployment, see [DEPLOYMENT.md](file:///c:/Users/mdskh/Documents/whataaps%20chatbout/DEPLOYMENT.md).
+The repository includes a complete **Python FastAPI backend** and a versatile **Python API & Test Client** operating alongside the Node.js server and sharing the same database (`data/db.json`).
+
+### 1. Install Python Dependencies
+```bash
+pip install -r requirements.txt
+```
+
+### 2. Start the Python FastAPI Server
+```bash
+# Direct command
+python python_server.py
+
+# Or one-click on Windows
+start_python.bat
+
+# Or via npm
+npm run start:python
+```
+- **Simulator & Dashboard**: [http://localhost:8000](http://localhost:8000)
+- **Interactive API Docs (Swagger)**: [http://localhost:8000/docs](http://localhost:8000/docs)
+- **Meta Webhook Endpoint**: `http://localhost:8000/webhook`
+
+### 3. Interactive Python Client & Automated Testing (`bot_client.py`)
+```bash
+# 💬 Interactive CLI Chat with the bot right in your terminal
+python bot_client.py chat
+
+# 🧪 Run full 10-step end-to-end automated test suite
+python bot_client.py test
+
+# 🔗 Verify Meta Webhook subscription
+python bot_client.py verify
+
+# 📤 Send simulated Meta WhatsApp Cloud API webhook message
+python bot_client.py webhook --text "Hello" --phone 919876543210
+
+# 📊 View real-time leads and support tickets from Python
+python bot_client.py leads
+python bot_client.py tickets
+python bot_client.py metrics
+```
+
+### 4. Run Python Unit Tests
+```bash
+python -m unittest tests/test_python_backend.py
+# Or via npm
+npm run test:python
+```
 

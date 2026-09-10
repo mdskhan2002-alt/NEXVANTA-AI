@@ -56,7 +56,7 @@ class AiEngine {
 
     // 5. Pricing requests (EN, HI, Hinglish)
     if (
-      /\b(price|pricing|cost|rate|rates|charge|charges|kitna lagega|kitna kharcha|bhav|daam|paise|fees|plan|plans|pack|package)\b/i.test(lower)
+      /\b(price|prices|pricing|cost|rate|rates|charge|charges|kitna lagega|kitna kharcha|bhav|daam|paise|fees|plan|plans|pack|package)\b/i.test(lower)
     ) {
       return { intent: 'MENU_PRICING', confidence: 0.9 };
     }

@@ -6,6 +6,9 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node src/server.js",
+    "start:python": "python python_server.py",
+    "test:python": "python -m unittest tests/test_python_backend.py",
+    "client": "python bot_client.py chat",
     "build": "echo 'Ready for deployment'",
     "test": "node tests/testVercel.js && node tests/testBot.js && node tests/testServerEndpoints.js"
   },

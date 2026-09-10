@@ -28,8 +28,8 @@ class WhatsAppCloudApi {
     const { phoneNumberId, accessToken } = this.getCredentials();
     const cleanTo = String(to).replace(/[^\d]/g, '');
 
-    // If Meta API credentials are not set, record outbound message and return simulated status
-    if (!phoneNumberId || !accessToken) {
+    // If Meta API credentials are not set or placeholder, record outbound message and return simulated status
+    if (!phoneNumberId || !accessToken || accessToken.startsWith('your_')) {
       console.log(`[WhatsApp API Simulated] Sending text to ${cleanTo}: "${text.slice(0, 80)}..."`);
       return { success: true, simulated: true, recipient: cleanTo };
     }
