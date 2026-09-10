@@ -1,2 +1,2 @@
 [tool.vercel]
-entrypoint = "python_backend/main.py"
+entrypoint = "python_backend.main:app"
