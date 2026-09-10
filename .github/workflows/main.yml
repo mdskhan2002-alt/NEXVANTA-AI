@@ -27,5 +27,5 @@ jobs:
     - name: Install dependencies
       run: npm ci
 
-    - name: Run Bot Tests
-      run: node tests/testBot.js
+    - name: Run Tests
+      run: npm test

@@ -41,6 +41,14 @@ app.get('/health', (req, res) => {
   res.status(200).json({ status: 'ok', uptime: process.uptime(), timestamp: new Date().toISOString() });
 });
 
+// Quick access redirects
+app.get('/chat', (req, res) => {
+  res.redirect('/#simulator');
+});
+app.get('/admin', (req, res) => {
+  res.redirect('/#dashboard');
+});
+
 // Catch-all route to serve SPA frontend for Express 5
 app.use((req, res) => {
   if (req.path.startsWith('/api') || req.path.startsWith('/webhook')) {

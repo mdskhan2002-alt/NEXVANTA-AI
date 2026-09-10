@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infotech Software SMS - Admin Dashboard & Analytics</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Phosphor / FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+  <!-- Socket.io -->
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col h-screen overflow-hidden">
+
+  <!-- TOP HEADER -->
+  <header class="bg-slate-900 text-white h-16 border-b border-slate-800 flex items-center justify-between px-6 z-30 shrink-0 shadow-sm">
+    <div class="flex items-center space-x-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-white font-bold text-xl shadow-md">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+      </div>
+      <div>
+        <div class="flex items-center space-x-2">
+          <h1 class="font-bold text-lg text-white leading-tight tracking-wide" id="headerBusinessName">Infotech Software SMS</h1>
+          <span class="px-2 py-0.5 text-xs font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded-full flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            WhatsApp Cloud API Active
+          </span>
+        </div>
+        <p class="text-xs text-slate-400">Enterprise Customer Support & Sales Automation Console</p>
+      </div>
+    </div>
+
+    <!-- Quick Actions Header -->
+    <div class="flex items-center space-x-3">
+      <a href="/chat" target="_blank" class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-sm font-medium transition flex items-center gap-2 shadow-sm" title="Launch separate WhatsApp Chatbot interface">
+        <i class="fa-brands fa-whatsapp text-lg"></i>
+        <span>Open WhatsApp Chatbot</span>
+        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-75"></i>
+      </a>
+
+      <div class="relative">
+        <button id="handoverAlertBadge" onclick="switchTab('livechat')" class="hidden px-3 py-1.5 bg-amber-500/20 text-amber-300 border border-amber-500/40 rounded-lg text-xs font-medium flex items-center gap-1.5 animate-bounce">
+          <i class="fa-solid fa-bell"></i>
+          <span id="handoverAlertCount">1 Agent Takeover</span>
+        </button>
+      </div>
+
+      <div class="h-6 w-px bg-slate-700"></div>
+
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center text-white text-xs font-semibold">
+          AD
+        </div>
+        <span class="text-sm font-medium text-slate-200">Admin</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTAINER -->
+  <div class="flex flex-1 overflow-hidden">
+
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="w-64 bg-slate-900 text-slate-300 border-r border-slate-800 flex flex-col shrink-0">
+      <div class="p-4 space-y-1">
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 px-3 mb-2">Management</div>
+        
+        <button onclick="switchTab('dashboard')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition text-left hover:bg-slate-800 hover:text-white" data-tab="dashboard">
+          <i class="fa-solid fa-chart-pie w-5 text-indigo-400"></i>
+          <span>Dashboard Overview</span>
+        </button>
+
+        <button onclick="switchTab('leads')" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition text-left hover:bg-slate-800 hover:text-white" data-tab="leads">
+          <div class="flex items-center gap-3">
+            <i class="fa-solid fa-user-tag w-5 text-emerald-400"></i>
+            <span>Leads & Enquiries</span>
+          </div>
+          <span id="sidebarLeadsCount" class="text-xs bg-slate-800 px-2 py-0.5 rounded-full text-slate-300">0</span>
+        </button>
+
+        <button onclick="switchTab('tickets')" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition text-left hover:bg-slate-800 hover:text-white" data-tab="tickets">
+          <div class="flex items-center gap-3">
+            <i class="fa-solid fa-ticket w-5 text-amber-400"></i>
+            <span>Support Tickets</span>
+          </div>
+          <span id="sidebarTicketsCount" class="text-xs bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full">0</span>
+        </button>
+
+        <button onclick="switchTab('livechat')" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition text-left hover:bg-slate-800 hover:text-white" data-tab="livechat">
+          <div class="flex items-center gap-3">
+            <i class="fa-solid fa-comments w-5 text-teal-400"></i>
+            <span>Customer Live Chat</span>
+          </div>
+          <span id="sidebarChatsCount" class="text-xs bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+
+      <div class="p-4 space-y-1 border-t border-slate-800/80">
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 px-3 mb-2">Bot Knowledge & Catalog</div>
+
+        <button onclick="switchTab('services')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition text-left hover:bg-slate-800 hover:text-white" data-tab="services">
+          <i class="fa-solid fa-cubes w-5 text-sky-400"></i>
+          <span>Services Catalog</span>
+        </button>
+
+        <button onclick="switchTab('pricing')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition text-left hover:bg-slate-800 hover:text-white" data-tab="pricing">
+          <i class="fa-solid fa-tags w-5 text-yellow-400"></i>
+          <span>Pricing & Plans</span>
+        </button>
+
+        <button onclick="switchTab('faqs')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition text-left hover:bg-slate-800 hover:text-white" data-tab="faqs">
+          <i class="fa-solid fa-circle-question w-5 text-purple-400"></i>
+          <span>FAQ Knowledge Base</span>
+        </button>
+
+        <button onclick="switchTab('settings')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition text-left hover:bg-slate-800 hover:text-white" data-tab="settings">
+          <i class="fa-solid fa-sliders w-5 text-rose-400"></i>
+          <span>Chatbot & API Settings</span>
+        </button>
+      </div>
+
+      <div class="p-4 border-t border-slate-800 mt-auto">
+        <div class="p-2.5 bg-slate-800/60 rounded-xl border border-slate-700/50 text-[11px] text-slate-400 mb-2">
+          <div class="flex items-center gap-1.5 text-emerald-400 font-semibold text-xs mb-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Live Sync Active</span>
+          </div>
+          Chatbot runs on a separate page. Leads and tickets appear here live!
+        </div>
+        <a href="/chat" target="_blank" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-medium text-sm shadow hover:from-emerald-500 hover:to-teal-500 transition">
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          <span>Launch WhatsApp Bot</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-75"></i>
+        </a>
+      </div>
+    </aside>
+
+    <!-- CONTENT AREA -->
+    <main class="flex-1 bg-slate-50 overflow-y-auto p-6 relative">
+
+      <!-- ========================================== -->
+      <!-- TAB 1: DASHBOARD OVERVIEW -->
+      <!-- ========================================== -->
+      <div id="tab-dashboard" class="tab-content active space-y-6">
+        <!-- Welcome Banner -->
+        <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-2xl p-6 text-white shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+          <div>
+            <span class="text-xs uppercase font-bold tracking-widest text-emerald-400">Welcome to Infotech Software SMS</span>
+            <h2 class="text-2xl font-bold text-white mt-1">WhatsApp AI Executive & Sales Dashboard</h2>
+            <p class="text-sm text-slate-300 mt-1">Multi-lingual AI handling Hindi, English, and Hinglish with zero hallucination guarantee.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <button onclick="switchTab('leads')" class="px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-xl text-sm font-medium transition backdrop-blur-sm border border-white/10 flex items-center gap-2">
+              <i class="fa-solid fa-download"></i>
+              <span>Export Leads</span>
+            </button>
+            <a href="/chat" target="_blank" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-white rounded-xl text-sm font-medium transition shadow-md flex items-center gap-2">
+              <i class="fa-brands fa-whatsapp text-base"></i>
+              <span>Launch WhatsApp Chatbot</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-75"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- KPI METRICS GRID -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <!-- Total Customers -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-users"></i>
+            </div>
+            <div>
+              <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Total Customers</p>
+              <h3 class="text-2xl font-bold text-slate-800" id="metricTotalCustomers">0</h3>
+              <p class="text-xs text-blue-600 font-medium mt-0.5">WhatsApp Contacts</p>
+            </div>
+          </div>
+
+          <!-- New Enquiries -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-inbox"></i>
+            </div>
+            <div>
+              <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">New Enquiries</p>
+              <h3 class="text-2xl font-bold text-slate-800" id="metricNewEnquiries">0</h3>
+              <p class="text-xs text-emerald-600 font-medium mt-0.5">Awaiting follow-up</p>
+            </div>
+          </div>
+
+          <!-- Today's Leads -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div>
+              <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Today's Leads</p>
+              <h3 class="text-2xl font-bold text-slate-800" id="metricTodayLeads">0</h3>
+              <p class="text-xs text-indigo-600 font-medium mt-0.5">Generated Today</p>
+            </div>
+          </div>
+
+          <!-- Pending Support -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-headset"></i>
+            </div>
+            <div>
+              <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Pending Support</p>
+              <h3 class="text-2xl font-bold text-slate-800" id="metricPendingTickets">0</h3>
+              <p class="text-xs text-amber-600 font-medium mt-0.5">Open Tickets</p>
+            </div>
+          </div>
+
+          <!-- Human Handovers -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-user-shield"></i>
+            </div>
+            <div>
+              <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Agent Takeovers</p>
+              <h3 class="text-2xl font-bold text-slate-800" id="metricHumanHandovers">0</h3>
+              <p class="text-xs text-purple-600 font-medium mt-0.5">Human Handover</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- RECENT ACTIVITY SPLIT -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Recent Captured Leads (2 cols) -->
+          <div class="lg:col-span-2 bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+              <div>
+                <h3 class="font-bold text-slate-800 text-lg">Latest WhatsApp Leads</h3>
+                <p class="text-xs text-slate-500">Automatically collected via slot-filling dialogues</p>
+              </div>
+              <button onclick="switchTab('leads')" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800">
+                View All Leads →
+              </button>
+            </div>
+
+            <div class="overflow-x-auto mt-4">
+              <table class="w-full text-left text-sm text-slate-600">
+                <thead class="bg-slate-50 text-xs font-semibold text-slate-500 uppercase">
+                  <tr>
+                    <th class="py-3 px-3">Lead ID</th>
+                    <th class="py-3 px-3">Customer</th>
+                    <th class="py-3 px-3">Business</th>
+                    <th class="py-3 px-3">Service</th>
+                    <th class="py-3 px-3">Status</th>
+                    <th class="py-3 px-3">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboardRecentLeadsTable" class="divide-y divide-slate-100">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Quick System Status & Info (1 col) -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-4">
+            <h3 class="font-bold text-slate-800 text-lg border-b border-slate-100 pb-3">Bot Operational Status</h3>
+            
+            <div class="space-y-3">
+              <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <div class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-robot text-emerald-600 text-lg"></i>
+                  <div>
+                    <p class="text-xs font-semibold text-slate-700">AI Dialogue Engine</p>
+                    <p class="text-[11px] text-slate-500">Hindi, English, Hinglish NLU</p>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 text-xs font-medium bg-emerald-100 text-emerald-800 rounded-full">Active</span>
+              </div>
+
+              <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <div class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-shield-halved text-blue-600 text-lg"></i>
+                  <div>
+                    <p class="text-xs font-semibold text-slate-700">Anti-Hallucination Filter</p>
+                    <p class="text-[11px] text-slate-500">Strict DB Price & Service Grounding</p>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 text-xs font-medium bg-blue-100 text-blue-800 rounded-full">Enforced</span>
+              </div>
+
+              <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <div class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-headset text-purple-600 text-lg"></i>
+                  <div>
+                    <p class="text-xs font-semibold text-slate-700">Human Handover Protocol</p>
+                    <p class="text-[11px] text-slate-500">Live Agent Web Takeover</p>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 text-xs font-medium bg-purple-100 text-purple-800 rounded-full">Ready</span>
+              </div>
+
+              <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <div class="flex items-center gap-2.5">
+                  <i class="fa-brands fa-whatsapp text-emerald-600 text-lg"></i>
+                  <div>
+                    <p class="text-xs font-semibold text-slate-700">Meta Cloud API Endpoint</p>
+                    <p class="text-[11px] text-slate-500" id="webhookUrlDisplay">/webhook</p>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 text-xs font-medium bg-slate-200 text-slate-700 rounded-full">Ready</span>
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <button onclick="switchTab('settings')" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold transition">
+                Manage Bot Configuration & API Keys →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 2: LEADS & ENQUIRIES -->
+      <!-- ========================================== -->
+      <div id="tab-leads" class="tab-content space-y-4">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+          <div>
+            <h2 class="text-xl font-bold text-slate-800">Lead & Enquiry Management</h2>
+            <p class="text-xs text-slate-500">Track, manage, update status and export customer enquiries</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <button onclick="exportLeadsCsv()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl transition flex items-center gap-2 shadow-sm">
+              <i class="fa-solid fa-file-csv text-sm"></i>
+              <span>Export CSV</span>
+            </button>
+            <button onclick="openAddLeadModal()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-xl transition flex items-center gap-2 shadow-sm">
+              <i class="fa-solid fa-plus text-sm"></i>
+              <span>Add Lead</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter & Search Bar -->
+        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="relative w-full sm:w-80">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-xs"></i>
+            <input type="text" id="leadSearchInput" onkeyup="loadLeads()" placeholder="Search name, phone, business, service..." class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+          <div class="flex items-center gap-2 w-full sm:w-auto overflow-x-auto">
+            <button onclick="filterLeadsByStatus('all')" class="lead-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-600 border border-indigo-200" data-status="all">All</button>
+            <button onclick="filterLeadsByStatus('New')" class="lead-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100" data-status="New">New</button>
+            <button onclick="filterLeadsByStatus('Contacted')" class="lead-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100" data-status="Contacted">Contacted</button>
+            <button onclick="filterLeadsByStatus('In Discussion')" class="lead-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100" data-status="In Discussion">In Discussion</button>
+            <button onclick="filterLeadsByStatus('Converted')" class="lead-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100" data-status="Converted">Converted</button>
+            <button onclick="filterLeadsByStatus('Lost')" class="lead-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100" data-status="Lost">Lost</button>
+          </div>
+        </div>
+
+        <!-- Leads Table -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm text-slate-600">
+              <thead class="bg-slate-50 text-xs font-semibold text-slate-500 uppercase border-b border-slate-200">
+                <tr>
+                  <th class="py-3 px-4">Lead ID</th>
+                  <th class="py-3 px-4">Customer</th>
+                  <th class="py-3 px-4">Business</th>
+                  <th class="py-3 px-4">Contact</th>
+                  <th class="py-3 px-4">Service Required</th>
+                  <th class="py-3 px-4">Details / Budget</th>
+                  <th class="py-3 px-4">Date & Time</th>
+                  <th class="py-3 px-4">Status</th>
+                  <th class="py-3 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="leadsTableBody" class="divide-y divide-slate-100">
+                <!-- Dynamically loaded -->
+              </tbody>
+            </table>
+          </div>
+          <div id="leadsEmptyState" class="hidden p-8 text-center text-slate-400">
+            <i class="fa-solid fa-folder-open text-3xl mb-2"></i>
+            <p class="text-sm">No leads match your criteria.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 3: SUPPORT TICKETS -->
+      <!-- ========================================== -->
+      <div id="tab-tickets" class="tab-content space-y-4">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+          <div>
+            <h2 class="text-xl font-bold text-slate-800">Support Ticket Desk</h2>
+            <p class="text-xs text-slate-500">Tickets generated automatically when customers select Support or report issues</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="filterTicketsByStatus('all')" class="ticket-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-600 border border-indigo-200" data-status="all">All</button>
+            <button onclick="filterTicketsByStatus('Open')" class="ticket-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100" data-status="Open">Open</button>
+            <button onclick="filterTicketsByStatus('In Progress')" class="ticket-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100" data-status="In Progress">In Progress</button>
+            <button onclick="filterTicketsByStatus('Resolved')" class="ticket-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100" data-status="Resolved">Resolved</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm text-slate-600">
+              <thead class="bg-slate-50 text-xs font-semibold text-slate-500 uppercase border-b border-slate-200">
+                <tr>
+                  <th class="py-3 px-4">Ticket No</th>
+                  <th class="py-3 px-4">Customer</th>
+                  <th class="py-3 px-4">Phone</th>
+                  <th class="py-3 px-4">Category</th>
+                  <th class="py-3 px-4">Problem Description</th>
+                  <th class="py-3 px-4">Priority</th>
+                  <th class="py-3 px-4">Status</th>
+                  <th class="py-3 px-4">Date</th>
+                  <th class="py-3 px-4 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="ticketsTableBody" class="divide-y divide-slate-100">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+          <div id="ticketsEmptyState" class="hidden p-8 text-center text-slate-400">
+            <i class="fa-solid fa-ticket text-3xl mb-2"></i>
+            <p class="text-sm">No tickets found.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 4: LIVE CHAT & HUMAN HANDOVER CONSOLE -->
+      <!-- ========================================== -->
+      <div id="tab-livechat" class="tab-content h-full pb-4">
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm flex h-[calc(100vh-140px)] overflow-hidden">
+          
+          <!-- Conversations Left List (w-80) -->
+          <div class="w-80 border-r border-slate-200 flex flex-col bg-slate-50 shrink-0">
+            <!-- Search header -->
+            <div class="p-3 border-b border-slate-200 bg-white">
+              <div class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+                <input type="text" id="chatSearchInput" onkeyup="filterConversations()" placeholder="Search chat..." class="w-full pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:outline-none focus:ring-1 focus:ring-emerald-500">
+              </div>
+            </div>
+
+            <!-- Conversation Items -->
+            <div id="conversationsListContainer" class="flex-1 overflow-y-auto divide-y divide-slate-100">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- Active Chat Right View (flex-1) -->
+          <div id="activeChatView" class="flex-1 flex flex-col bg-slate-100 relative">
+            <!-- No Chat Selected State -->
+            <div id="noChatSelected" class="flex-1 flex flex-col items-center justify-center text-slate-400">
+              <div class="w-16 h-16 rounded-full bg-slate-200 flex items-center justify-center text-2xl mb-3 text-slate-500">
+                <i class="fa-brands fa-whatsapp"></i>
+              </div>
+              <p class="text-base font-medium text-slate-600">Select a WhatsApp conversation</p>
+              <p class="text-xs text-slate-400 mt-1">View messages, takeover from AI bot, or reply live</p>
+            </div>
+
+            <!-- Chat Active Container -->
+            <div id="activeChatContainer" class="hidden flex-1 flex flex-col h-full">
+              <!-- Chat Header -->
+              <div class="h-16 bg-white border-b border-slate-200 px-5 flex items-center justify-between shadow-sm shrink-0">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center text-sm">
+                    <span id="activeChatAvatar">C</span>
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <h3 class="font-bold text-slate-800 text-sm" id="activeChatName">Customer Name</h3>
+                      <span id="activeChatLangBadge" class="text-[10px] font-semibold uppercase px-2 py-0.5 bg-slate-100 text-slate-600 rounded">EN</span>
+                    </div>
+                    <p class="text-xs text-slate-500" id="activeChatPhone">+91 00000 00000</p>
+                  </div>
+                </div>
+
+                <!-- Human Takeover Switch -->
+                <div class="flex items-center gap-4">
+                  <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-xl">
+                    <span class="text-xs font-semibold text-slate-700">Live Agent Takeover:</span>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                      <input type="checkbox" id="humanTakeoverToggle" onchange="toggleHumanTakeover(this.checked)" class="sr-only peer">
+                      <div class="w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-purple-600"></div>
+                    </label>
+                  </div>
+                  <span id="takeoverStatusPill" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
+                    Bot Active
+                  </span>
+                </div>
+              </div>
+
+              <!-- Message History Scroll Area -->
+              <div id="chatMessagesArea" class="flex-1 overflow-y-auto p-5 space-y-3 wa-chat-area">
+                <!-- Dynamically populated bubbles -->
+              </div>
+
+              <!-- Agent Reply Bar -->
+              <div class="bg-white border-t border-slate-200 p-3 shrink-0">
+                <div class="flex items-center gap-2">
+                  <input type="text" id="agentReplyInput" onkeydown="if(event.key==='Enter') sendAgentMessage()" placeholder="Type message as Human Agent to send to WhatsApp..." class="flex-1 px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                  <button onclick="sendAgentMessage()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-sm rounded-xl transition flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>Send</span>
+                  </button>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-1 pl-1">
+                  Sent messages are delivered directly to customer WhatsApp via Meta Cloud API.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 5: SERVICES CATALOG -->
+      <!-- ========================================== -->
+      <div id="tab-services" class="tab-content space-y-4">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+          <div>
+            <h2 class="text-xl font-bold text-slate-800">Services & Solutions Management</h2>
+            <p class="text-xs text-slate-500">Update services explained by the AI chatbot to customers in English, Hindi & Hinglish</p>
+          </div>
+          <button onclick="openAddServiceModal()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-xl transition flex items-center gap-2 shadow-sm">
+            <i class="fa-solid fa-plus text-sm"></i>
+            <span>Add Service</span>
+          </button>
+        </div>
+
+        <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 6: PRICING & PLANS -->
+      <!-- ========================================== -->
+      <div id="tab-pricing" class="tab-content space-y-4">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+          <div>
+            <h2 class="text-xl font-bold text-slate-800">Pricing & Packages Management</h2>
+            <p class="text-xs text-slate-500">The chatbot STRICTLY answers from this table and will never invent unauthorized prices</p>
+          </div>
+          <button onclick="openAddPricingModal()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-xl transition flex items-center gap-2 shadow-sm">
+            <i class="fa-solid fa-plus text-sm"></i>
+            <span>Add Plan</span>
+          </button>
+        </div>
+
+        <div id="pricingGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 7: FAQ KNOWLEDGE BASE -->
+      <!-- ========================================== -->
+      <div id="tab-faqs" class="tab-content space-y-4">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+          <div>
+            <h2 class="text-xl font-bold text-slate-800">FAQ & Knowledge Base Management</h2>
+            <p class="text-xs text-slate-500">Train the bot on common customer queries with Hindi and Hinglish variations</p>
+          </div>
+          <button onclick="openAddFaqModal()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-xl transition flex items-center gap-2 shadow-sm">
+            <i class="fa-solid fa-plus text-sm"></i>
+            <span>Add FAQ</span>
+          </button>
+        </div>
+
+        <div id="faqsList" class="space-y-3">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 8: CHATBOT & API SETTINGS -->
+      <!-- ========================================== -->
+      <div id="tab-settings" class="tab-content space-y-6 max-w-4xl">
+        <!-- Business Profile Card -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm space-y-4">
+          <div class="border-b border-slate-100 pb-3 flex justify-between items-center">
+            <div>
+              <h3 class="text-base font-bold text-slate-800">Company & Contact Information</h3>
+              <p class="text-xs text-slate-500">Used by the bot when customers ask for contact, location, or business hours</p>
+            </div>
+            <button onclick="saveCompanyProfile()" class="px-4 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg transition">Save Profile</button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div>
+              <label class="font-semibold text-slate-700">Business Name</label>
+              <input type="text" id="cfgCompanyName" class="w-full mt-1 p-2 bg-slate-50 border rounded-lg">
+            </div>
+            <div>
+              <label class="font-semibold text-slate-700">Tagline</label>
+              <input type="text" id="cfgTagline" class="w-full mt-1 p-2 bg-slate-50 border rounded-lg">
+            </div>
+            <div>
+              <label class="font-semibold text-slate-700">Primary Phone / WhatsApp</label>
+              <input type="text" id="cfgPhone" class="w-full mt-1 p-2 bg-slate-50 border rounded-lg">
+            </div>
+            <div>
+              <label class="font-semibold text-slate-700">Alternate Phone</label>
+              <input type="text" id="cfgAltPhone" class="w-full mt-1 p-2 bg-slate-50 border rounded-lg">
+            </div>
+            <div>
+              <label class="font-semibold text-slate-700">Email Address</label>
+              <input type="text" id="cfgEmail" class="w-full mt-1 p-2 bg-slate-50 border rounded-lg">
+            </div>
+            <div>
+              <label class="font-semibold text-slate-700">Website URL</label>
+              <input type="text" id="cfgWebsite" class="w-full mt-1 p-2 bg-slate-50 border rounded-lg">
+            </div>
+            <div class="md:col-span-2">
+              <label class="font-semibold text-slate-700">Office Address</label>
+              <input type="text" id="cfgAddress" class="w-full mt-1 p-2 bg-slate-50 border rounded-lg">
+            </div>
+            <div class="md:col-span-2">
+              <label class="font-semibold text-slate-700">Google Maps Location Link</label>
+              <input type="text" id="cfgMapsUrl" class="w-full mt-1 p-2 bg-slate-50 border rounded-lg">
+            </div>
+          </div>
+        </div>
+
+        <!-- Meta WhatsApp Cloud API Settings -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm space-y-4">
+          <div class="border-b border-slate-100 pb-3 flex justify-between items-center">
+            <div>
+              <h3 class="text-base font-bold text-slate-800">Official Meta WhatsApp Cloud API</h3>
+              <p class="text-xs text-slate-500">Configure your verified Meta developer account credentials</p>
+            </div>
+            <button onclick="saveBotSettings()" class="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg transition">Save Meta Credentials</button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div>
+              <label class="font-semibold text-slate-700">Meta Phone Number ID</label>
+              <input type="text" id="cfgMetaPhoneId" placeholder="e.g. 109283746592837" class="w-full mt-1 p-2 bg-slate-50 border rounded-lg">
+            </div>
+            <div>
+              <label class="font-semibold text-slate-700">Webhook Verify Token</label>
+              <input type="text" id="cfgMetaVerifyToken" placeholder="infotech_verify_token_2026" class="w-full mt-1 p-2 bg-slate-50 border rounded-lg">
+            </div>
+            <div class="md:col-span-2">
+              <label class="font-semibold text-slate-700">Meta System User Permanent Access Token</label>
+              <input type="password" id="cfgMetaAccessToken" placeholder="EAAB..." class="w-full mt-1 p-2 bg-slate-50 border rounded-lg">
+            </div>
+          </div>
+
+          <!-- Webhook Info Box -->
+          <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs space-y-1">
+            <p class="font-semibold text-slate-700"><i class="fa-solid fa-link text-emerald-600 mr-1"></i> Meta Webhook Configuration Endpoint:</p>
+            <p class="text-slate-500">In your Meta App Dashboard > WhatsApp > Configuration > Callback URL:</p>
+            <div class="flex items-center gap-2 mt-1">
+              <code class="bg-white px-3 py-1 border rounded text-slate-800 flex-1 font-mono text-[11px]" id="webhookHelperUrl">https://your-domain.com/webhook</code>
+              <button onclick="navigator.clipboard.writeText(document.getElementById('webhookHelperUrl').innerText); alert('Webhook URL copied!');" class="px-3 py-1 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded text-xs font-medium">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Optional AI Supercharger (Gemini / OpenAI) -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm space-y-4">
+          <div class="border-b border-slate-100 pb-3 flex justify-between items-center">
+            <div>
+              <h3 class="text-base font-bold text-slate-800">AI Engine & LLM Grounding (Optional)</h3>
+              <p class="text-xs text-slate-500">Provide a Gemini or OpenAI key to enhance conversational ability while strictly preserving grounding</p>
+            </div>
+            <button onclick="saveBotSettings()" class="px-4 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg transition">Save AI Keys</button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div>
+              <label class="font-semibold text-slate-700">Google Gemini API Key</label>
+              <input type="password" id="cfgGeminiKey" placeholder="AIzaSy..." class="w-full mt-1 p-2 bg-slate-50 border rounded-lg">
+            </div>
+            <div>
+              <label class="font-semibold text-slate-700">OpenAI API Key</label>
+              <input type="password" id="cfgOpenaiKey" placeholder="sk-proj-..." class="w-full mt-1 p-2 bg-slate-50 border rounded-lg">
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-500">
+            * When keys are left blank, the bot runs on its high-accuracy deterministic rule and slot-filling engine with zero external dependencies.
+          </p>
+        </div>
+
+        <!-- WhatsApp Test Message Sender -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm space-y-4">
+          <div class="border-b border-slate-100 pb-3">
+            <h3 class="text-base font-bold text-slate-800">Test WhatsApp Message Sender</h3>
+            <p class="text-xs text-slate-500">Directly test sending a WhatsApp message to any real phone number via Meta Graph API</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div>
+              <label class="font-semibold text-slate-700">Recipient Phone (with country code)</label>
+              <input type="text" id="testSendTo" placeholder="919876543210" class="w-full mt-1 p-2 bg-slate-50 border rounded-lg">
+            </div>
+            <div class="sm:col-span-2">
+              <label class="font-semibold text-slate-700">Message</label>
+              <div class="flex gap-2 mt-1">
+                <input type="text" id="testSendMsg" placeholder="Hello from Infotech Software SMS WhatsApp Bot!" class="w-full p-2 bg-slate-50 border rounded-lg">
+                <button onclick="sendTestWhatsAppMessage()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg shrink-0">Send Test</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+    </main>
+  </div>
+
+  <!-- EDIT / ADD LEAD MODAL -->
+  <div id="leadModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl">
+      <div class="p-5 border-b border-slate-100 flex justify-between items-center">
+        <h3 class="font-bold text-slate-800 text-lg" id="leadModalTitle">Lead Details</h3>
+        <button onclick="closeModal('leadModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form id="leadForm" onsubmit="handleLeadSubmit(event)" class="p-5 space-y-3 text-xs">
+        <input type="hidden" id="modalLeadId">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="font-semibold text-slate-700">Customer Name *</label>
+            <input type="text" id="modalLeadName" required class="w-full mt-1 p-2 bg-slate-50 border rounded-lg">
+          </div>
+          <div>
+            <label class="font-semibold text-slate-700">Mobile Number *</label>
+            <input type="text" id="modalLeadMobile" required class="w-full mt-1 p-2 bg-slate-50 border rounded-lg">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="font-semibold text-slate-700">Business Name</label>
+            <input type="text" id="modalLeadBusiness" class="w-full mt-1 p-2 bg-slate-50 border rounded-lg">
+          </div>
+          <div>
+            <label class="font-semibold text-slate-700">Service Required</label>
+            <input type="text" id="modalLeadService" class="w-full mt-1 p-2 bg-slate-50 border rounded-lg">
+          </div>
+        </div>
+        <div>
+          <label class="font-semibold text-slate-700">Requirements / Details</label>
+          <textarea id="modalLeadRequirements" rows="2" class="w-full mt-1 p-2 bg-slate-50 border rounded-lg"></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="font-semibold text-slate-700">Lead Status</label>
+            <select id="modalLeadStatus" class="w-full mt-1 p-2 bg-slate-50 border rounded-lg">
+              <option value="New">New</option>
+              <option value="Contacted">Contacted</option>
+              <option value="In Discussion">In Discussion</option>
+              <option value="Converted">Converted</option>
+              <option value="Lost">Lost</option>
+            </select>
+          </div>
+          <div>
+            <label class="font-semibold text-slate-700">Budget / Estimate</label>
+            <input type="text" id="modalLeadBudget" class="w-full mt-1 p-2 bg-slate-50 border rounded-lg">
+          </div>
+        </div>
+        <div>
+          <label class="font-semibold text-slate-700">Internal Admin Notes</label>
+          <input type="text" id="modalLeadNotes" placeholder="e.g. Called client, requested demo" class="w-full mt-1 p-2 bg-slate-50 border rounded-lg">
+        </div>
+        <div class="pt-3 border-t flex justify-end gap-2">
+          <button type="button" onclick="closeModal('leadModal')" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-lg">Cancel</button>
+          <button type="submit" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg">Save Lead</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SERVICE MODAL -->
+  <div id="serviceModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl">
+      <div class="p-5 border-b border-slate-100 flex justify-between items-center">
+        <h3 class="font-bold text-slate-800 text-lg" id="serviceModalTitle">Service</h3>
+        <button onclick="closeModal('serviceModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form id="serviceForm" onsubmit="handleServiceSubmit(event)" class="p-5 space-y-3 text-xs">
+        <input type="hidden" id="modalServiceId">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="font-semibold text-slate-700">Service Name (English) *</label>
+            <input type="text" id="modalServiceName" required class="w-full mt-1 p-2 bg-slate-50 border rounded-lg">
+          </div>
+          <div>
+            <label class="font-semibold text-slate-700">Category</label>
+            <select id="modalServiceCategory" class="w-full mt-1 p-2 bg-slate-50 border rounded-lg">
+              <option value="software">Software Solution</option>
+              <option value="sms">SMS Service</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="font-semibold text-slate-700">Short Description</label>
+          <input type="text" id="modalServiceShortDesc" required class="w-full mt-1 p-2 bg-slate-50 border rounded-lg">
+        </div>
+        <div>
+          <label class="font-semibold text-slate-700">Features (One per line)</label>
+          <textarea id="modalServiceFeatures" rows="3" class="w-full mt-1 p-2 bg-slate-50 border rounded-lg"></textarea>
+        </div>
+        <div class="pt-3 border-t flex justify-end gap-2">
+          <button type="button" onclick="closeModal('serviceModal')" class="px-4 py-2 bg-slate-100 text-slate-700 rounded-lg">Cancel</button>
+          <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded-lg">Save Service</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PRICING MODAL -->
+  <div id="pricingModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl">
+      <div class="p-5 border-b border-slate-100 flex justify-between items-center">
+        <h3 class="font-bold text-slate-800 text-lg" id="pricingModalTitle">Pricing Plan</h3>
+        <button onclick="closeModal('pricingModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form id="pricingForm" onsubmit="handlePricingSubmit(event)" class="p-5 space-y-3 text-xs">
+        <input type="hidden" id="modalPricingId">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="font-semibold text-slate-700">Plan Name *</label>
+            <input type="text" id="modalPricingPlanName" required class="w-full mt-1 p-2 bg-slate-50 border rounded-lg">
+          </div>
+          <div>
+            <label class="font-semibold text-slate-700">Category</label>
+            <select id="modalPricingCategory" class="w-full mt-1 p-2 bg-slate-50 border rounded-lg">
+              <option value="sms">SMS Package</option>
+              <option value="software">Software Solution</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="font-semibold text-slate-700">Price Display (e.g. ₹0.18 / SMS or ₹6,999/yr) *</label>
+            <input type="text" id="modalPricingPerUnit" required class="w-full mt-1 p-2 bg-slate-50 border rounded-lg">
+          </div>
+          <div>
+            <label class="font-semibold text-slate-700">Validity</label>
+            <input type="text" id="modalPricingValidity" placeholder="1 Year / Lifetime" class="w-full mt-1 p-2 bg-slate-50 border rounded-lg">
+          </div>
+        </div>
+        <div>
+          <label class="font-semibold text-slate-700">Features Included (One per line)</label>
+          <textarea id="modalPricingFeatures" rows="3" class="w-full mt-1 p-2 bg-slate-50 border rounded-lg"></textarea>
+        </div>
+        <div class="pt-3 border-t flex justify-end gap-2">
+          <button type="button" onclick="closeModal('pricingModal')" class="px-4 py-2 bg-slate-100 text-slate-700 rounded-lg">Cancel</button>
+          <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded-lg">Save Plan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- FAQ MODAL -->
+  <div id="faqModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl">
+      <div class="p-5 border-b border-slate-100 flex justify-between items-center">
+        <h3 class="font-bold text-slate-800 text-lg" id="faqModalTitle">FAQ Knowledge</h3>
+        <button onclick="closeModal('faqModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form id="faqForm" onsubmit="handleFaqSubmit(event)" class="p-5 space-y-3 text-xs">
+        <input type="hidden" id="modalFaqId">
+        <div>
+          <label class="font-semibold text-slate-700">Question (English) *</label>
+          <input type="text" id="modalFaqQ" required class="w-full mt-1 p-2 bg-slate-50 border rounded-lg">
+        </div>
+        <div>
+          <label class="font-semibold text-slate-700">Answer (English) *</label>
+          <textarea id="modalFaqA" rows="2" required class="w-full mt-1 p-2 bg-slate-50 border rounded-lg"></textarea>
+        </div>
+        <div>
+          <label class="font-semibold text-slate-700">Question (Hindi / Devanagari or Hinglish)</label>
+          <input type="text" id="modalFaqQHi" class="w-full mt-1 p-2 bg-slate-50 border rounded-lg">
+        </div>
+        <div>
+          <label class="font-semibold text-slate-700">Answer (Hindi / Hinglish)</label>
+          <textarea id="modalFaqAHi" rows="2" class="w-full mt-1 p-2 bg-slate-50 border rounded-lg"></textarea>
+        </div>
+        <div class="pt-3 border-t flex justify-end gap-2">
+          <button type="button" onclick="closeModal('faqModal')" class="px-4 py-2 bg-slate-100 text-slate-700 rounded-lg">Cancel</button>
+          <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded-lg">Save FAQ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST ALERTS -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 space-y-2"></div>
+
+  <!-- Scripts -->
+  <script src="/js/app.js"></script>
+  <script src="/js/liveChat.js"></script>
+  </body>
+</html>

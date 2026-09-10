@@ -53,6 +53,7 @@ function initSocket() {
 // Tab Navigation
 function initNavigation() {
   const hash = window.location.hash.replace('#', '');
+
   if (hash) {
     switchTab(hash);
   } else {
