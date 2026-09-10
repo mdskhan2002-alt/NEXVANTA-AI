@@ -49,12 +49,28 @@ app.get('/admin', (req, res) => {
   res.redirect('/#dashboard');
 });
 
-// Catch-all route to serve SPA frontend for Express 5
+const fs = require('fs');
+
+// Catch-all route to serve SPA frontend safely
 app.use((req, res) => {
   if (req.path.startsWith('/api') || req.path.startsWith('/webhook')) {
     return res.status(404).json({ error: 'Endpoint not found' });
   }
-  res.sendFile(path.join(__dirname, '../public/index.html'));
+  const indexPath = path.join(__dirname, '../public/index.html');
+  if (fs.existsSync(indexPath)) {
+    res.sendFile(indexPath);
+  } else {
+    res.status(200).send('Infotech Software SMS API Server');
+  }
+});
+
+// Global error handler so Lambda never crashes with FUNCTION_INVOCATION_FAILED
+app.use((err, req, res, next) => {
+  console.error('[Application Error]:', err);
+  if (!res.headersSent) {
+    res.status(500).json({ error: 'Internal Server Error', message: err.message });
+  }
 });
 
 module.exports = app;
+
