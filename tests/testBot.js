@@ -1,4 +1,4 @@
-const db = require('../src/database/db');
+  const db = require('../src/database/db');
 const botFlowHandler = require('../src/services/botFlowHandler');
 const { detectLanguage } = require('../src/services/languageDetector');
 
