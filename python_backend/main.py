@@ -19,22 +19,11 @@ from python_backend.whatsapp_api import whatsapp_api
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUBLIC_DIR = os.path.join(BASE_DIR, 'public')
 
-from fastapi import FastAPI
- 
-app = FastAPI()
- 
-@app.get("/")
-def read_root():
-    return {"Python": "on Vercel"}
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+app = FastAPI(
+    title="Infotech Software SMS - WhatsApp Chatbot API",
+    description="Python FastAPI backend for WhatsApp Cloud API & Chatbot Simulator",
+    version="1.0.0"
 )
-
 
 # ----------------------------------------------------
 # 1. WEBHOOK ENDPOINTS (WhatsApp Cloud API)
