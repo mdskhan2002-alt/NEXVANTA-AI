@@ -52,6 +52,26 @@ class RelationalDatabase {
 
   initDatabase() {
     try {
+      if (isServerless) {
+        try {
+          if (!fs.existsSync(SERVERLESS_DATA_DIR)) {
+            fs.mkdirSync(SERVERLESS_DATA_DIR, { recursive: true });
+          }
+          const bundledDb = path.join(__dirname, '../../data/chatbot.db');
+          if (fs.existsSync(bundledDb) && !fs.existsSync(SQLITE_FILE)) {
+            fs.copyFileSync(bundledDb, SQLITE_FILE);
+            console.log('[Database] Successfully cloned bundled local chatbot.db to serverless /tmp');
+          }
+          const bundledJson = path.join(__dirname, '../../data/db.json');
+          if (fs.existsSync(bundledJson) && !fs.existsSync(DB_JSON_FILE)) {
+            fs.copyFileSync(bundledJson, DB_JSON_FILE);
+            console.log('[Database] Successfully cloned bundled local db.json to serverless /tmp');
+          }
+        } catch (copyErr) {
+          console.warn('[Database] Warning copying bundled data files to /tmp:', copyErr.message);
+        }
+      }
+
       if (DatabaseSync) {
         let isMem = false;
         try {
@@ -326,6 +346,10 @@ class RelationalDatabase {
       try { rawJson = JSON.parse(fs.readFileSync(DB_JSON_FILE, 'utf8')); } catch (e) {}
     } else if (fs.existsSync(SEED_JSON_FILE)) {
       try { rawJson = JSON.parse(fs.readFileSync(SEED_JSON_FILE, 'utf8')); } catch (e) {}
+    }
+
+    if (!rawJson) {
+      try { rawJson = require('../../data/db.json'); } catch (e) {}
     }
 
     if (!rawJson) return;
