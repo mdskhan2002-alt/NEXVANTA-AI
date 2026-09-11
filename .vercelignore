@@ -12,3 +12,6 @@ python_backend/
 python_server.py
 bot_client.py
 requirements.txt
+pyproject.toml
+vercel.fastapi.json
+*.py
