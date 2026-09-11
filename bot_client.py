@@ -154,9 +154,9 @@ def detect_active_port() -> str:
 # ----------------------------------------------------
 def run_interactive_chat(client: WhatsAppBotClient, phone: str = "919876543210"):
     print("=" * 65)
-    print("📱 WHATSAPP CHATBOT INTERACTIVE TERMINAL")
-    print(f"📡 Connected to: {client.base_url}")
-    print(f"👤 Simulated User Phone: {phone}")
+    print("ðŸ“± WHATSAPP CHATBOT INTERACTIVE TERMINAL")
+    print(f"ðŸ“¡ Connected to: {client.base_url}")
+    print(f"ðŸ‘¤ Simulated User Phone: {phone}")
     print("Commands:")
     print("  'reset' or 'menu' - Return to main menu")
     print("  'exit' or 'quit'  - Exit chat session")
@@ -165,7 +165,7 @@ def run_interactive_chat(client: WhatsAppBotClient, phone: str = "919876543210")
     client.reset(phone)
     # Send initial greeting
     res = client.chat("Hi", phone=phone)
-    print(f"\n🤖 Bot:\n{res.bot_text}\n")
+    print(f"\nðŸ¤– Bot:\n{res.bot_text}\n")
 
     while True:
         try:
@@ -178,7 +178,7 @@ def run_interactive_chat(client: WhatsAppBotClient, phone: str = "919876543210")
 
             res = client.chat(user_input, phone=phone)
             reply = res.bot_text or "[Message forwarded to human agent]"
-            print(f"\n🤖 Bot:\n{reply}\n")
+            print(f"\nðŸ¤– Bot:\n{reply}\n")
         except (KeyboardInterrupt, EOFError):
             print("\nExiting.")
             break
@@ -186,7 +186,7 @@ def run_interactive_chat(client: WhatsAppBotClient, phone: str = "919876543210")
 
 def run_automated_tests(client: WhatsAppBotClient):
     print("=" * 65)
-    print(f"🧪 RUNNING AUTOMATED TEST SUITE ON {client.base_url}")
+    print(f"ðŸ§ª RUNNING AUTOMATED TEST SUITE ON {client.base_url}")
     print("=" * 65)
 
     tests_passed = 0
@@ -197,9 +197,9 @@ def run_automated_tests(client: WhatsAppBotClient):
         total_tests += 1
         if condition:
             tests_passed += 1
-            print(f"  ✅ PASS: {name}")
+            print(f"  âœ… PASS: {name}")
         else:
-            print(f"  ❌ FAIL: {name} ({extra})")
+            print(f"  âŒ FAIL: {name} ({extra})")
 
     phone = "919999888877"
 
@@ -214,21 +214,21 @@ def run_automated_tests(client: WhatsAppBotClient):
     # Test 2: Main Menu
     client.reset(phone)
     res = client.chat("menu", phone=phone)
-    assert_test("Main Menu Trigger", "Welcome" in (res.bot_text or "") or "स्वागत" in (res.bot_text or ""))
+    assert_test("Main Menu Trigger", "Welcome" in (res.bot_text or "") or "à¤¸à¥à¤µà¤¾à¤—à¤¤" in (res.bot_text or ""))
 
     # Test 3: Option 1 (Services Overview)
     res = client.chat("1", phone=phone)
-    assert_test("Option 1 - Services Overview", "Services" in (res.bot_text or "") or "सॉफ्टवेयर सॉल्यूशंस" in (res.bot_text or ""))
+    assert_test("Option 1 - Services Overview", "Services" in (res.bot_text or "") or "à¤¸à¥‰à¤«à¥à¤Ÿà¤µà¥‡à¤¯à¤° à¤¸à¥‰à¤²à¥à¤¯à¥‚à¤¶à¤‚à¤¸" in (res.bot_text or ""))
 
     # Test 4: Option 4 (Pricing & Plans)
     client.reset(phone)
     res = client.chat("4", phone=phone)
-    assert_test("Option 4 - Pricing & Plans", "Pricing" in (res.bot_text or "") or "मूल्य" in (res.bot_text or ""))
+    assert_test("Option 4 - Pricing & Plans", "Pricing" in (res.bot_text or "") or "à¤®à¥‚à¤²à¥à¤¯" in (res.bot_text or ""))
 
     # Test 5: Option 7 (Contact Details)
     client.reset(phone)
     res = client.chat("7", phone=phone)
-    assert_test("Option 7 - Contact Details", "Office" in (res.bot_text or "") or "कार्यालय" in (res.bot_text or "") or "Phone" in (res.bot_text or ""))
+    assert_test("Option 7 - Contact Details", "Office" in (res.bot_text or "") or "à¤•à¤¾à¤°à¥à¤¯à¤¾à¤²à¤¯" in (res.bot_text or "") or "Phone" in (res.bot_text or ""))
 
     # Test 6: Option 8 (Human Agent Takeover)
     client.reset(phone)
@@ -285,7 +285,7 @@ def main():
 
     if args.command == "chat":
         if not client.is_alive():
-            print(f"⚠️  Warning: Server does not appear to be running at {base_url}.")
+            print(f"âš ï¸  Warning: Server does not appear to be running at {base_url}.")
             print("Start the Python server with: python python_server.py")
             print("Or start Node.js server with: npm start")
             print("Attempting to connect anyway...\n")
@@ -297,7 +297,7 @@ def main():
 
     elif args.command == "test":
         if not client.is_alive():
-            print(f"❌ Error: Server not running at {base_url}.")
+            print(f"âŒ Error: Server not running at {base_url}.")
             print("Please launch either:")
             print("  Python backend:  python python_server.py")
             print("  Node.js backend: npm start")
@@ -307,9 +307,9 @@ def main():
     elif args.command == "verify":
         try:
             res = client.verify_webhook()
-            print(f"✅ Webhook Verification Succeeded! Challenge echoed: {res}")
+            print(f"âœ… Webhook Verification Succeeded! Challenge echoed: {res}")
         except Exception as e:
-            print(f"❌ Webhook Verification Failed: {e}")
+            print(f"âŒ Webhook Verification Failed: {e}")
 
     elif args.command == "webhook":
         resp = client.send_webhook_payload(args.text, phone=args.phone)
@@ -318,21 +318,21 @@ def main():
 
     elif args.command == "metrics":
         m = client.get_metrics()
-        print("\n📊 Dashboard Metrics:")
+        print("\nðŸ“Š Dashboard Metrics:")
         for k, v in m.items():
-            print(f"  • {k:25}: {v}")
+            print(f"  â€¢ {k:25}: {v}")
         print()
 
     elif args.command == "leads":
         leads = client.get_leads()
-        print(f"\n📋 Total Leads: {len(leads)}")
+        print(f"\nðŸ“‹ Total Leads: {len(leads)}")
         for l in leads[-10:]:
             print(f"  [{l.get('id')}] {l.get('name')} ({l.get('mobile')}) - {l.get('serviceRequired')} [{l.get('status')}]")
         print()
 
     elif args.command == "tickets":
         tickets = client.get_tickets()
-        print(f"\n🎫 Total Support Tickets: {len(tickets)}")
+        print(f"\nðŸŽ« Total Support Tickets: {len(tickets)}")
         for t in tickets[-10:]:
             print(f"  [{t.get('ticketNumber')}] {t.get('customerName')} - {t.get('problemDescription')} [{t.get('status')}]")
         print()
