@@ -1,6 +1,6 @@
-# Infotech Software SMS - WhatsApp Chatbot + Complete Admin Management System
+# NEXVANTA - WhatsApp Chatbot + Complete Admin Management System
 
-A production-grade, enterprise-ready WhatsApp Chatbot and Admin Management System designed for **Infotech Software SMS**. The platform is powered by an ANSI SQL relational database with native SQLite and WAL mode, offers dual Node.js / Python FastAPI runtime backends, features a 100% dynamic Bot Builder with zero code modifications needed by administrators, and includes a full-featured Admin Management Portal.
+A production-grade, enterprise-ready WhatsApp Chatbot and Admin Management System designed for **NEXVANTA** / **Infotech Software SMS**. The platform is powered by an ANSI SQL relational database with native SQLite and WAL mode, offers dual Node.js / Python FastAPI runtime backends, features a 100% dynamic Bot Builder with zero code modifications needed by administrators, and includes a full-featured Admin Management Portal.
 
 ---
 
@@ -299,5 +299,3 @@ pm2 start src/server.js --name "infotech-whatsapp-bot"
 pm2 startup
 pm2 save
 ```
-# NEXVANTA
-# NEXVANTA
