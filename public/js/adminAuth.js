@@ -79,7 +79,14 @@ const AdminAuth = {
       body: JSON.stringify({ email, password })
     });
 
-    const data = await res.json();
+    let data;
+    try {
+      data = await res.json();
+    } catch (parseErr) {
+      const text = await res.text().catch(() => '');
+      throw new Error(`Server returned HTTP ${res.status}: ${text || 'Service unavailable'}`);
+    }
+
     if (!res.ok || !data.success) {
       throw new Error(data.message || data.error || 'Login failed');
     }

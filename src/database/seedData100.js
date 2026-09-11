@@ -96,6 +96,7 @@ function seed100PlusData(db) {
   }
 
   console.log('[SeedData100] Seeding 100+ realistic production data records...');
+  try { db.sqlite.exec('BEGIN TRANSACTION;'); } catch (_) {}
 
   // 1. SEED SUPPORT AGENTS (6 agents)
   const agentsCount = db.get('SELECT COUNT(*) as cnt FROM agents')?.cnt || 0;
@@ -500,6 +501,8 @@ function seed100PlusData(db) {
   const finalReviews = db.get('SELECT COUNT(*) as cnt FROM reviews')?.cnt || 0;
   const finalBroadcasts = db.get('SELECT COUNT(*) as cnt FROM broadcasts')?.cnt || 0;
   const finalAgents = db.get('SELECT COUNT(*) as cnt FROM agents')?.cnt || 0;
+
+  try { db.sqlite.exec('COMMIT;'); } catch (_) {}
 
   console.log(`[SeedData100] Successfully populated 100+ production dataset:`);
   console.log(`  - Customers:     ${finalCustomers}`);

@@ -39,8 +39,10 @@ app.use(express.urlencoded({ extended: true, limit: '20mb' }));
 // Handle Vercel rewrite headers if request path was forwarded
 app.use((req, res, next) => {
   const matchedPath = req.headers['x-matched-path'] || req.headers['x-now-route-matches'];
-  if (matchedPath && req.url === '/api/index.js') {
-    req.url = matchedPath;
+  if (matchedPath && (req.url === '/api/index.js' || req.url === '/api/index' || req.url.startsWith('/api/index.js') || req.url.startsWith('/api/index?'))) {
+    const queryIndex = req.url.indexOf('?');
+    const queryString = queryIndex !== -1 ? req.url.slice(queryIndex) : '';
+    req.url = (matchedPath.includes('?') || !queryString) ? matchedPath : `${matchedPath}${queryString}`;
   }
   next();
 });
@@ -115,6 +117,13 @@ app.use((err, req, res, next) => {
       message: process.env.NODE_ENV === 'production' ? 'An unexpected server error occurred' : err.message
     });
   }
+});
+
+process.on('uncaughtException', (err) => {
+  console.error('[Uncaught Exception]:', err);
+});
+process.on('unhandledRejection', (reason) => {
+  console.error('[Unhandled Rejection]:', reason);
 });
 
 module.exports = app;

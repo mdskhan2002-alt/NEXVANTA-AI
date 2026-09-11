@@ -53,8 +53,21 @@ class RelationalDatabase {
   initDatabase() {
     try {
       if (DatabaseSync) {
-        this.sqlite = new DatabaseSync(SQLITE_FILE);
-        this.sqlite.exec('PRAGMA journal_mode = WAL;');
+        let isMem = false;
+        try {
+          this.sqlite = new DatabaseSync(SQLITE_FILE);
+          if (isServerless) {
+            this.sqlite.exec('PRAGMA journal_mode = MEMORY;');
+            this.sqlite.exec('PRAGMA synchronous = OFF;');
+          } else {
+            this.sqlite.exec('PRAGMA journal_mode = WAL;');
+          }
+        } catch (openErr) {
+          console.warn(`[Database] File access failed (${SQLITE_FILE}), using in-memory SQLite:`, openErr.message);
+          this.sqlite = new DatabaseSync(':memory:');
+          isMem = true;
+        }
+
         this.sqlite.exec('PRAGMA foreign_keys = OFF;'); // Off during table creation/migrations to prevent ordering issues
         
         if (fs.existsSync(SCHEMA_FILE)) {
@@ -68,7 +81,7 @@ class RelationalDatabase {
         try { this.sqlite.exec('ALTER TABLE admins ADD COLUMN bio TEXT;'); } catch (e) {}
 
         this.sqlite.exec('PRAGMA foreign_keys = ON;');
-        console.log(`[Database] SQLite relational database initialized at: ${SQLITE_FILE}`);
+        console.log(`[Database] SQLite relational database initialized successfully (${isMem ? 'in-memory' : SQLITE_FILE})`);
       } else {
         console.warn('[Database] Running in memory/JSON mode.');
       }
