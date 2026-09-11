@@ -2553,8 +2553,8 @@
       "priority": "Medium",
       "status": "Open",
       "adminNotes": "Assigned to telecom integration desk.",
-      "createdAt": "2026-09-11T12:59:56.873Z",
-      "updatedAt": "2026-09-11T12:59:56.873Z"
+      "createdAt": "2026-09-11T16:08:30.088Z",
+      "updatedAt": "2026-09-11T16:08:30.088Z"
     },
     {
       "id": "TICK-1002",
@@ -2566,8 +2566,8 @@
       "priority": "Low",
       "status": "Resolved",
       "adminNotes": "Resolved via AnyDesk remote session.",
-      "createdAt": "2026-09-09T16:59:56.873Z",
-      "updatedAt": "2026-09-10T16:59:56.873Z"
+      "createdAt": "2026-09-09T20:08:30.088Z",
+      "updatedAt": "2026-09-10T20:08:30.088Z"
     }
   ],
   "conversations": {
@@ -2656,7 +2656,7 @@
       "phone": "919876543210",
       "status": "open",
       "humanAgentTakeover": false,
-      "unreadCount": 1,
+      "unreadCount": 0,
       "lastMessage": "🏢 *Infotech Software SMS - Our Services:*\n\n💻 *Software Solutions:*\n• *Enterprise Cloud Billing Suite (Edited)*: Multi-counter GST billing with thermal printer integration\n• *CRM Software*: Customer Relationship Management with automated lead capturing and sales pipeline.\n• *GST Billing & Invoicing Software*: Fast, user-friendly billing software for retail shops, wholesalers, and distributors.\n• *School & Hospital Management Systems*: Dedicated ERP solutions for educational institutes, clinics, and multi-specialty hospitals.\n• *Custom Web & Mobile App Development*: Tailor-made software, responsive web portals, and Android/iOS apps built to your exact specs.\n\n📲 *Enterprise SMS & Messaging:*\n• *Promotional SMS*: High-speed bulk SMS delivery for marketing offers, festive sales, and promotions.\n• *Transactional SMS*: Instant delivery 24 hours a day for order confirmations, booking receipts, and account alerts.\n• *OTP SMS Service*: Ultra-fast 2 to 4-second delivery for login authentications, passwords, and verifications.\n• *Bulk SMS Gateway & Portal*: Feature-rich web dashboard and desktop software to upload Excel files and blast SMS effortlessly.\n• *SMS API & WhatsApp API Integration*: Developer-friendly REST API for seamless integration with any website, CRM, or billing software.\n\n📌 *Next Steps:*\nReply *2* for Software Solutions Enquiry\nReply *3* for SMS Services & Packages\nReply *5* to Get a Custom Quote\nReply *0* for Main Menu",
       "lastMessageAt": "2026-09-11 16:59:57",
       "createdAt": "2026-09-10 14:33:27"
