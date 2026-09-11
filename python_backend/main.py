@@ -6,8 +6,8 @@ import os
 import io
 import csv
 from typing import Optional, Dict, Any
-from fastapi import FastAPI, Request, Response, HTTPException, Query, status
-from fastapi.responses import HTMLResponse, PlainTextResponse, StreamingResponse
+from fastapi import FastAPI, Request, Response, HTTPException, Query, status, WebSocket, WebSocketDisconnect
+from fastapi.responses import HTMLResponse, PlainTextResponse, StreamingResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
@@ -15,6 +15,13 @@ from pydantic import BaseModel
 from python_backend.database import db
 from python_backend.bot_flow import bot_flow_handler
 from python_backend.whatsapp_api import whatsapp_api
+from python_backend.admin_api import (
+    auth_router, admins_router, roles_router, permissions_router,
+    bot_router, customer_router, conversation_router, message_router,
+    booking_router, service_router, agent_router, broadcast_router,
+    media_router, review_router, analytics_router, notification_router,
+    whatsapp_router, audit_router, settings_router
+)
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUBLIC_DIR = os.path.join(BASE_DIR, 'public')
@@ -32,6 +39,27 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Mount comprehensive Section 25 Admin Management Routers
+app.include_router(auth_router)
+app.include_router(admins_router)
+app.include_router(roles_router)
+app.include_router(permissions_router)
+app.include_router(bot_router)
+app.include_router(customer_router)
+app.include_router(conversation_router)
+app.include_router(message_router)
+app.include_router(booking_router)
+app.include_router(service_router)
+app.include_router(agent_router)
+app.include_router(broadcast_router)
+app.include_router(media_router)
+app.include_router(review_router)
+app.include_router(analytics_router)
+app.include_router(notification_router)
+app.include_router(whatsapp_router)
+app.include_router(audit_router)
+app.include_router(settings_router)
 
 
 # ----------------------------------------------------
@@ -484,6 +512,44 @@ async def health_check():
 
 
 # ----------------------------------------------------
+# 3.5. WEBSOCKET & SOCKET.IO COMPATIBILITY
+# ----------------------------------------------------
+@app.get("/socket.io/")
+async def socketio_polling(request: Request):
+    sid = "py_" + str(int(os.getpid()))
+    payload = f'0{{"sid":"{sid}","upgrades":["websocket"],"pingInterval":25000,"pingTimeout":20000,"maxPayload":1000000}}'
+    return Response(content=payload, media_type="text/plain")
+
+
+@app.post("/socket.io/")
+async def socketio_post(request: Request):
+    return Response(content="ok", media_type="text/plain")
+
+
+@app.websocket("/socket.io/")
+@app.websocket("/socket.io/{path:path}")
+async def socketio_ws_endpoint(websocket: WebSocket, path: str = ""):
+    await websocket.accept()
+    try:
+        while True:
+            data = await websocket.receive_text()
+            if data == "2probe":
+                await websocket.send_text("3probe")
+            elif data.startswith("2"):
+                await websocket.send_text("3")
+    except (WebSocketDisconnect, Exception):
+        pass
+
+
+@app.websocket("/{path:path}")
+async def catchall_ws_endpoint(websocket: WebSocket, path: str = ""):
+    try:
+        await websocket.close()
+    except Exception:
+        pass
+
+
+# ----------------------------------------------------
 # 4. STATIC ASSET SERVING
 # ----------------------------------------------------
 if os.path.exists(PUBLIC_DIR):
@@ -504,6 +570,14 @@ if os.path.exists(PUBLIC_DIR):
             with open(admin_path, "r", encoding="utf-8") as f:
                 return f.read()
         return "<h1>Admin Dashboard</h1>"
+
+    @app.get("/admin")
+    async def redirect_admin():
+        return RedirectResponse(url="/#dashboard")
+
+    @app.get("/chat")
+    async def redirect_chat():
+        return RedirectResponse(url="/#simulator")
 
     # Also mount public static files at root for direct assets (css/styles.css, js/app.js)
     app.mount("/", StaticFiles(directory=PUBLIC_DIR, html=True), name="public_root")

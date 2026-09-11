@@ -290,7 +290,8 @@ class Database:
     def reset_conversation_flow(self, phone: str) -> Dict[str, Any]:
         return self.update_conversation(phone, {
             "flowState": "IDLE",
-            "flowData": {}
+            "flowData": {},
+            "humanAgentTakeover": False
         })
 
     def get_all_conversations(self) -> List[Dict[str, Any]]:

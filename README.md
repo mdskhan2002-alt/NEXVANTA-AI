@@ -1,180 +1,301 @@
-# Infotech Software SMS - Professional AI WhatsApp Chatbot & Admin Dashboard
+# Infotech Software SMS - WhatsApp Chatbot + Complete Admin Management System
 
-A comprehensive, production-ready AI-powered customer support and sales automation system built specifically for **Infotech Software SMS**.
-
----
-
-## 🌟 Key Highlights & Capabilities
-
-### 1. Official WhatsApp Business Platform / Cloud API Integration
-- **Webhook Endpoint**: `GET /webhook` (Token verification with `hub.challenge`) and `POST /webhook` (Real-time message ingestion).
-- **Official Meta Graph API v19.0**: Outbound messaging with standard formatting (`*bold*`, `_italics_`, emojis), interactive buttons, and list menus.
-- **Auto Read Receipts**: Automatically marks inbound customer messages as read.
-- **Interactive In-Browser WhatsApp Simulator**: Test and demo every flow directly in the browser at `http://localhost:3000/#simulator` without waiting for Meta approvals or paying for SMS credits!
-
-### 2. Multi-Lingual Intelligence (Hindi, English, Hinglish)
-- **Automatic Language Detection**: Detects Devanagari Hindi, Romanized Hindi, Colloquial Hinglish (e.g., *"Bhai mujhe bulk sms ka rate batao"*), and English.
-- **Dynamic Localized Responses**: Formulates professional, friendly, and structured responses in the user's detected language.
-- **Anti-Hallucination Grounding**: **Strictly forbids inventing prices, services, contact details, or false promises**. Every response is grounded directly in the business database.
-- **Strict Fallback Guarantee**: If queried on an unlisted topic, the bot politely responds:
-  - *English*: `"I don't have that information right now. Let me connect you with our team."`
-  - *Hindi*: `"मेरे पास अभी यह जानकारी उपलब्ध नहीं है। मैं आपको हमारी टीम से कनेक्ट कर देता हूँ।"`
-  - *Hinglish*: `"Mere paas abhi yeh information available nahi hai. Main aapko hamari team se connect kar deta hoon."`
+A production-grade, enterprise-ready WhatsApp Chatbot and Admin Management System designed for **Infotech Software SMS**. The platform is powered by an ANSI SQL relational database with native SQLite and WAL mode, offers dual Node.js / Python FastAPI runtime backends, features a 100% dynamic Bot Builder with zero code modifications needed by administrators, and includes a full-featured Admin Management Portal.
 
 ---
 
-## 📱 The 8 Core WhatsApp Functions
+## 📑 Table of Contents
+
+1. [Architectural Overview](#-architectural-overview)
+2. [Key Features & Capabilities](#-key-features--capabilities)
+3. [The 18 Admin Management Modules](#-the-18-admin-management-modules)
+4. [Dynamic Chatbot Architecture](#-dynamic-chatbot-architecture)
+5. [Relational Database Schema & Data Integrity](#-relational-database-schema--data-integrity)
+6. [Complete REST API Catalogue](#-complete-rest-api-catalogue)
+7. [Meta WhatsApp Cloud API Integration](#-meta-whatsapp-cloud-api-integration)
+8. [Default Test Credentials](#-default-test-credentials)
+9. [Installation & Setup Guide](#-installation--setup-guide)
+10. [Automated Verification & Test Suites](#-automated-verification--test-suites)
+11. [Deployment Guide (Vercel, Docker, VPS)](#-deployment-guide)
+
+---
+
+## 🏗️ Architectural Overview
+
+The system is architected for zero-downtime operations, high throughput, and strict security compliance:
 
 ```
-🌟 Welcome to Infotech Software SMS!
-Thank you for contacting us. How can we help you today?
-
-Please select an option:
-1️⃣ Our Services
-2️⃣ Software Solutions
-3️⃣ SMS Services
-4️⃣ Pricing & Plans
-5️⃣ Get a Quote
-6️⃣ Customer Support
-7️⃣ Contact Us
-8️⃣ Talk to a Human
+                          ┌───────────────────────────┐
+                          │   Meta WhatsApp Platform  │
+                          │   (Cloud API v21.0)       │
+                          └─────────────┬─────────────┘
+                                        │ Webhook POST / GET
+                                        ▼
+    ┌──────────────────────────────────────────────────────────────────┐
+    │                       INSPECTION & SECURITY                      │
+    │  - HMAC-SHA256 Signature Verification (X-Hub-Signature-256)      │
+    │  - Idempotent Message Deduplication (message_dedup table)        │
+    │  - Rate Limiting & Tamper-Evident Audit Logging                  │
+    └─────────────────┬──────────────────────────────┬─────────────────┘
+                      │                              │
+                      ▼                              ▼
+    ┌─────────────────────────────────┐ ┌──────────────────────────────┐
+    │     Node.js Express Backend     │ │     Python FastAPI Backend   │
+    │   - src/server.js & src/app.js  │ │   - python_server.py         │
+    │   - Full 19 REST API Routers    │ │   - python_backend/          │
+    │   - Socket.IO Live Broadcast    │ │   - Complete Admin API       │
+    └─────────────────┬───────────────┘ └──────────────┬───────────────┘
+                      │                                │
+                      └────────────────┬───────────────┘
+                                       ▼
+    ┌──────────────────────────────────────────────────────────────────┐
+    │                  HIGH PERFORMANCE STORAGE ENGINE                 │
+    │  - Relational SQLite 3 (data/chatbot.db) with WAL Journal Mode   │
+    │  - 23 ANSI SQL Tables with Foreign Keys & B-Tree Indexes         │
+    │  - Real-time Bidirectional JSON Sync (data/db.json)              │
+    └──────────────────────────────────────────────────────────────────┘
 ```
 
-1. **Our Services**: Explains ERP, CRM, Billing Software, School/Hospital ERP, Custom Mobile/Web Apps, Promotional SMS, Transactional SMS, OTP SMS, and API Integrations.
-2. **Software Solutions**: Multi-step slot-filling flow (Name ➔ Business ➔ Mobile ➔ Software Type ➔ Number of Users ➔ Special Requirements ➔ Confirmation ➔ Automatic Lead Capture in Database).
-3. **SMS Services**: Explains SMS categories (Promo, Trans, OTP, Bulk, API) ➔ Collects estimated volume & company details ➔ Automatic Lead Capture.
-4. **Pricing & Plans**: Displays verified pricing straight from the database. Offers custom quote/sales representative connection if custom.
-5. **Get a Quote**: Collects Customer Name, Business, Phone, Service, Approximate Budget, and Requirements ➔ Confirms details ➔ Saves Quotation Lead.
-6. **Customer Support**: Collects issue details ➔ Creates support ticket with unique ID (`TICK-XXXX`) ➔ Alerts the dashboard in real-time.
-7. **Contact Us**: Displays verified address, phone numbers, email, business hours, and Google Maps location.
-8. **Talk to a Human**: Immediately flags the conversation for **Live Agent Takeover**, alerting the admin console for real-time live-chat intervention.
+---
+
+## 🌟 Key Features & Capabilities
+
+- **Zero-Code Bot Builder**: Dynamically configure menus, buttons, submenus, auto-replies, and business details straight from the Admin Portal without redeploying.
+- **Enterprise RBAC**: Role-Based Access Control (`super_admin`, `admin`, `agent`) with fine-grained capability checks.
+- **Multi-Lingual Engine**: Natural processing of English, Devanagari Hindi, and Romanized Hinglish with anti-hallucination grounding.
+- **Appointment & Booking System**: Multi-step booking engine with automated WhatsApp status dispatches (`Confirmed`, `Rescheduled`, `Cancelled`, `Completed`).
+- **Live Human Handover**: Real-time agent takeover console with unread counters and bi-directional message dispatch.
+- **Broadcast Campaign Engine**: Rate-limited WhatsApp broadcast worker (5 msgs/sec) with pause, resume, and cancellation controls.
+- **Tamper-Evident Audit Trail**: Automatic logging of all administrative actions with client IP, timestamp, and diff snapshots.
 
 ---
 
-## 🖥️ Admin Dashboard Modules (`http://localhost:3000`)
+## 🖥️ The 18 Admin Management Modules
 
-- **KPI Analytics Bar**:
-  - Total Customers
-  - New Enquiries
-  - Today's Leads
-  - Pending Support Requests
-  - Agent Takeover Alerts
-- **Lead Management**:
-  - Search, filter by status (`New`, `Contacted`, `In Discussion`, `Converted`, `Lost`), inline status editor, internal admin notes.
-  - **1-Click CSV Export**: Download all leads formatted with timestamps, user counts, and budgets.
-- **Customer Support Tickets**:
-  - View open tickets, problem descriptions, priority (`Low`, `Medium`, `High`), and resolve tickets.
-- **Live WhatsApp Chat & Human Takeover Console**:
-  - Two-pane WhatsApp interface.
-  - Toggle switch between **AI Bot Active** and **Live Agent Active**.
-  - Send messages directly as a human support executive to the customer's WhatsApp!
-- **Services Catalog Manager**:
-  - Add, edit, or remove services without touching code.
-- **Pricing & Plans Manager**:
-  - Manage SMS packs and Software licensing rates.
-- **FAQ Knowledge Base**:
-  - Add multilingual questions and answers (English, Hindi, Hinglish).
-- **Chatbot & API Settings**:
-  - Customize Welcome Messages, Fallback Messages, Company Profile, Office Address, and Working Hours.
-  - Configure Meta WhatsApp Cloud API credentials (`Phone Number ID`, `Permanent Access Token`, `Verify Token`).
-  - Optional AI Supercharging: Add Google Gemini or OpenAI API keys.
-  - WhatsApp Test Message Sender: Send a live test message to any phone number.
+Access the Admin Portal by opening `http://localhost:3000/admin.html` in your browser:
+
+1. **Dashboard & KPI Analytics**: Real-time summary cards for total users, messages, bookings, active agents, and takeover alerts. Includes Chart.js graphs for message trends and popular menus.
+2. **Dynamic Bot Builder**: Visual tree builder to create, edit, reorder, and activate/deactivate WhatsApp menus, submenus, and button actions.
+3. **Keyword Auto Replies**: Configure instant automated replies matching exact keywords, substring patterns, or regex with text, images, or documents.
+4. **Live Inbox & Agent Takeover**: Split-view live chat console to monitor conversations, claim human takeover, and send messages directly as an agent.
+5. **Conversations Manager**: Search, filter, and inspect past and active customer dialogues with tags and status indicators.
+6. **Customer Directory**: Manage customer profiles, language preferences, tags, internal notes, and one-click account block/unblock controls.
+7. **Bookings & Appointments**: View bookings, filter by status, change appointment slots, reschedule dates, and assign technicians.
+8. **Services Catalog**: Manage software products, SMS packs, pricing, descriptions, and duration limits.
+9. **Support Agents**: Directory of support staff, toggle online/offline availability, and set concurrent chat caps.
+10. **Broadcast Campaigns**: Create and schedule marketing campaigns, target active or tagged audiences, and monitor delivery/read rates in real-time.
+11. **Media Library**: Upload and manage product images, brochures, videos, and PDFs up to 16MB with MIME-type validation.
+12. **Reviews & Feedback**: Moderate customer testimonials, toggle featured status for marketing display, and reply to reviews.
+13. **Analytics & Reports**: Deep analytics on user acquisition, conversation volume, popular options, and CSV exports.
+14. **In-App Notifications**: Real-time notifications for new bookings, leads, support tickets, and system events.
+15. **WhatsApp Cloud API Configuration**: Masked credentials viewer, connection health check against Meta Graph API, and live test message sender.
+16. **Admins & Role-Based Access**: Manage administrative accounts, assign custom roles, and configure system permissions.
+17. **Audit Logs**: Tamper-evident record of all administrative logins, CRUD modifications, and configuration changes.
+18. **Business & System Settings**: Configure business profiles, address, operating hours, currency, and system-wide toggles.
 
 ---
 
-## 🚀 Quick Start Guide
+## 🤖 Dynamic Chatbot Architecture
+
+The WhatsApp bot reads all routing and responses dynamically from the relational database:
+
+1. **Welcome Greeting & Main Menu**:
+   - Pulled directly from `bot_menus` where `menu_key = 'main_menu'` and `bot_settings` where `setting_key = 'welcome_message'`.
+   - Admin modifications appear immediately in the chat with zero cache lag.
+2. **Multi-Step Slot-Filling Flows**:
+   - State machine stored in `conversation_flows` table.
+   - Handled flows: `software` (Lead generation), `sms` (Volume estimations), `quote` (Price estimates), `support` (Ticketing), and `booking` (Appointments).
+3. **Keyword & Regex Trigger Matching**:
+   - Inbound messages are evaluated against active triggers in `bot_replies` using exact, substring, or regex evaluations.
+4. **Strict Fallback Guarantee**:
+   - If an intent cannot be grounded in verified database records, the bot responds with a graceful fallback directing the user to human support (`8`) or the main menu (`0`).
+
+---
+
+## 🗄️ Relational Database Schema & Data Integrity
+
+The SQLite database file is located at `data/chatbot.db` and operates in **WAL (Write-Ahead Logging)** journal mode with **foreign key enforcement**:
+
+```sql
+PRAGMA journal_mode = WAL;
+PRAGMA foreign_keys = ON;
+```
+
+### Table Directory (23 Tables):
+- **Admins & RBAC**: `admins`, `roles`, `permissions`, `role_permissions`, `admin_roles`
+- **Dynamic Bot Engine**: `bot_settings`, `bot_menus`, `bot_menu_items`, `bot_replies`, `conversation_flows`
+- **Customer & CRM**: `customers`, `agents`, `conversations`, `messages`, `message_dedup`
+- **E-Commerce & Service**: `services`, `bookings`
+- **Marketing & Media**: `media`, `broadcasts`
+- **Engagement & System**: `notifications`, `reviews`, `audit_logs`, `system_settings`
+
+### Database Indexes for High Concurrency:
+- `idx_admins_email`, `idx_customers_phone`, `idx_conversations_phone`
+- `idx_messages_phone`, `idx_messages_created`, `idx_bookings_status`
+- `idx_bot_menu_items_menu`, `idx_audit_logs_created`, `idx_notifications_user_read`
+
+---
+
+## 🔌 Complete REST API Catalogue
+
+All administrative API endpoints are prefixed with `/api` and require an `Authorization: Bearer <token>` header (except `/api/auth/login`).
+
+| Endpoint | Method | Permission | Description |
+|---|---|---|---|
+| `/api/auth/login` | POST | Public | Authenticate admin, returns JWT & permissions |
+| `/api/auth/me` | GET | Authenticated | Retrieve current admin profile & permissions |
+| `/api/auth/change-password` | PUT | Authenticated | Update password and clear force-reset flag |
+| `/api/admins` | GET, POST | `manage_admins` | List or create administrative accounts |
+| `/api/admins/:id/status` | PATCH | `manage_admins` | Activate or deactivate an admin account |
+| `/api/roles` | GET, POST, PUT | `manage_roles` | Manage custom roles and assign permissions |
+| `/api/permissions` | GET | `manage_roles` | List all available system permissions |
+| `/api/bot/welcome` | GET, PUT | `manage_bot` | View and edit WhatsApp welcome greeting |
+| `/api/bot/menus` | GET, POST, PUT, DEL | `manage_bot` | Dynamic WhatsApp menu navigation CRUD |
+| `/api/bot/menus/:id/items` | POST | `manage_bot` | Add button or menu option to a menu |
+| `/api/bot/replies` | GET, POST, PUT, DEL | `manage_bot` | Keyword-based auto reply manager |
+| `/api/customers` | GET, POST, PUT | `manage_customers`| Customer CRM directory & search |
+| `/api/customers/:id/block`| POST | `manage_customers`| Toggle customer block status |
+| `/api/customers/export/csv`| GET | `export_data` | Export customer directory as CSV |
+| `/api/conversations` | GET | `manage_inbox` | List WhatsApp conversations with unread count |
+| `/api/conversations/:phone/takeover` | POST | `manage_inbox` | Toggle live human agent takeover |
+| `/api/messages` | POST | `manage_inbox` | Send message directly from agent to WhatsApp |
+| `/api/bookings` | GET, POST, PUT | `manage_bookings` | Appointment bookings directory |
+| `/api/bookings/:id/status` | PATCH | `manage_bookings` | Update status (dispatches WhatsApp alert) |
+| `/api/bookings/:id/reschedule`| PATCH | `manage_bookings` | Reschedule booking date/time |
+| `/api/services` | GET, POST, PUT, DEL | `manage_services` | Service catalog CRUD |
+| `/api/agents` | GET, POST, PUT, DEL | `manage_agents` | Agent directory & concurrent chat caps |
+| `/api/broadcasts` | GET, POST | `manage_broadcasts`| Manage WhatsApp broadcast campaigns |
+| `/api/broadcasts/:id/start` | POST | `manage_broadcasts`| Start rate-limited campaign delivery |
+| `/api/media/upload` | POST | `manage_media` | Upload media files (images, docs, audio) |
+| `/api/reviews` | GET, PATCH | `manage_reviews` | Moderate reviews & toggle featured flag |
+| `/api/analytics` | GET | `view_analytics` | Dashboard KPIs and Chart.js series data |
+| `/api/notifications` | GET, PATCH | Authenticated | Real-time alerts and mark read |
+| `/api/whatsapp/config` | GET | `manage_settings`| View masked WhatsApp Cloud API credentials |
+| `/api/whatsapp/test-connection` | POST | `manage_settings`| Test Meta Graph API connectivity |
+| `/api/audit-logs` | GET | `view_audit_logs` | Tamper-evident administrative audit log |
+| `/api/settings` | GET, PUT | `manage_settings`| Update business profile & system toggles |
+
+---
+
+## 📲 Meta WhatsApp Cloud API Integration
+
+### 1. Webhook Setup
+In your Meta for Developers App Console:
+- **Callback URL**: `https://<your-domain>/webhook`
+- **Verify Token**: `infotech_verify_token_2026` (or custom token in `.env`)
+- **Webhook Fields**: Subscribe to `messages`.
+
+### 2. Message Deduplication & Security
+- **HMAC-SHA256**: If `META_APP_SECRET` is set in `.env`, every inbound webhook is cryptographically verified against the `X-Hub-Signature-256` header.
+- **Deduplication**: Message IDs are stored in the `message_dedup` table to ensure Meta retries are never processed twice.
+
+---
+
+## 🔑 Default Test Credentials
+
+Upon database initialization, the default Super Administrator account is pre-seeded:
+
+- **Admin Login Portal**: `http://localhost:3000/admin.html`
+- **Email**: `admin@infotech.com`
+- **Password**: `Admin@123456`
+- **Role**: `super_admin` (Full Access to all 18 modules)
+- **Security Note**: On first login, the admin is prompted to set a new secure password.
+
+---
+
+## 🚀 Installation & Setup Guide
 
 ### Prerequisites
-- Node.js (v18 or higher)
-- npm (v9 or higher)
+- Node.js (v18 or higher) and npm
+- Python (v3.10 or higher) with pip (optional, if running Python backend)
 
-### 1. Installation
-The dependencies are already installed in this directory:
+### Step 1: Clone and Install
 ```bash
+# Clone the repository
+git clone <repo-url>
+cd "whataaps chatbout"
+
+# Install Node.js dependencies
 npm install
-```
 
-### 2. Run Tests
-Verify all functions, language detection, and anti-hallucination guardrails:
-```bash
-node tests/testBot.js
-```
-
-### 3. Start the Server
-```bash
-npm start
-```
-
-Open your browser at:
-- **Admin Dashboard**: [http://localhost:3000](http://localhost:3000)
-- **WhatsApp Simulator**: [http://localhost:3000/#simulator](http://localhost:3000/#simulator)
-
----
-
-## ⚙️ Meta WhatsApp Cloud API Setup Guide
-
-1. Log in to [Meta for Developers](https://developers.facebook.com/).
-2. Create an App ➔ Select **Business** type.
-3. Under **Add products to your app**, click **Set up** on **WhatsApp**.
-4. In **API Setup**:
-   - Copy **Phone Number ID** ➔ Paste into `.env` as `META_PHONE_NUMBER_ID` (or in the Admin Dashboard Settings).
-   - Generate a **Permanent System User Access Token** ➔ Paste as `META_ACCESS_TOKEN`.
-5. In **Configuration**:
-   - Set **Callback URL** to: `https://<your-vercel-domain>.vercel.app/webhook` (or Render/Ngrok URL).
-   - Set **Verify Token** to: `infotech_verify_token_2026` (or the token configured in Admin Settings).
-   - Click **Verify and save**.
-   - Under **Webhook fields**, click **Manage** and subscribe to `messages`.
-
----
-
-## 🐍 Python Implementation & Testing Tools
-
-The repository includes a complete **Python FastAPI backend** and a versatile **Python API & Test Client** operating alongside the Node.js server and sharing the same database (`data/db.json`).
-
-### 1. Install Python Dependencies
-```bash
+# Optional: Install Python dependencies
 pip install -r requirements.txt
 ```
 
-### 2. Start the Python FastAPI Server
+### Step 2: Configure Environment
+Copy `.env.example` to `.env`:
 ```bash
-# Direct command
-python python_server.py
+cp .env.example .env
+```
+Fill in your Meta WhatsApp Cloud API credentials (`META_PHONE_NUMBER_ID`, `META_ACCESS_TOKEN`, `META_VERIFY_TOKEN`).
 
-# Or one-click on Windows
-start_python.bat
+### Step 3: Launch the Server
 
-# Or via npm
+#### Node.js Server (Recommended):
+```bash
+npm start
+```
+- **Admin Management System**: `http://localhost:3000/admin.html`
+- **WhatsApp Simulator & Landing Page**: `http://localhost:3000`
+
+#### Python FastAPI Server:
+```bash
 npm run start:python
+# or
+python python_server.py
 ```
-- **Simulator & Dashboard**: [http://localhost:8000](http://localhost:8000)
-- **Interactive API Docs (Swagger)**: [http://localhost:8000/docs](http://localhost:8000/docs)
-- **Meta Webhook Endpoint**: `http://localhost:8000/webhook`
+- **Admin Management System**: `http://localhost:8000/admin.html`
+- **Interactive Swagger Docs**: `http://localhost:8000/docs`
 
-### 3. Interactive Python Client & Automated Testing (`bot_client.py`)
+---
+
+## 🧪 Automated Verification & Test Suites
+
+The codebase includes an exhaustive test suite covering Vercel deployments, Bot conversational intelligence, Express REST endpoints, Python backend parity, and Admin Management APIs.
+
+Run all Node.js tests:
 ```bash
-# 💬 Interactive CLI Chat with the bot right in your terminal
-python bot_client.py chat
-
-# 🧪 Run full 10-step end-to-end automated test suite
-python bot_client.py test
-
-# 🔗 Verify Meta Webhook subscription
-python bot_client.py verify
-
-# 📤 Send simulated Meta WhatsApp Cloud API webhook message
-python bot_client.py webhook --text "Hello" --phone 919876543210
-
-# 📊 View real-time leads and support tickets from Python
-python bot_client.py leads
-python bot_client.py tickets
-python bot_client.py metrics
+npm test
 ```
+*Executes `testVercel.js`, `testBot.js`, `testServerEndpoints.js`, and `testAdminApis.js`.*
 
-### 4. Run Python Unit Tests
+Run all Python FastAPI tests:
 ```bash
-python -m unittest tests/test_python_backend.py
-# Or via npm
 npm run test:python
+# or
+python -m unittest tests/test_python_backend.py
+```
+*Executes all 13 unit and integration test suites covering language detection, intent classification, slot filling, webhook challenges, admin authentication, dynamic bot menus, bookings, analytics, and redirects.*
+
+---
+
+## 🌐 Deployment Guide
+
+### Vercel Serverless Deployment
+The repository is fully configured for Vercel with zero extra build steps:
+1. Connect your repository to Vercel.
+2. In Project Settings > Environment Variables, add the keys from `.env.example`.
+3. Deploy! Static assets are served via Vercel CDN, while `/api/*` and `/webhook` are executed by the serverless handler (`api/index.js`).
+
+### Docker Deployment
+```dockerfile
+FROM node:20-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --only=production
+COPY . .
+EXPOSE 3000
+CMD ["node", "src/server.js"]
+```
+```bash
+docker build -t infotech-whatsapp-bot .
+docker run -d -p 3000:3000 --env-file .env infotech-whatsapp-bot
 ```
 
+### VPS (PM2 / Systemd)
+```bash
+npm install -g pm2
+pm2 start src/server.js --name "infotech-whatsapp-bot"
+pm2 startup
+pm2 save
+```

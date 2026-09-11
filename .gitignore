@@ -15,6 +15,9 @@ yarn-error.log*
 
 # Temp files
 *.tmp
+*.db-shm
+*.db-wal
+
 
 # System Files
 .DS_Store

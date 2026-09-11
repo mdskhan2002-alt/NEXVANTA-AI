@@ -10,16 +10,20 @@
     "test:python": "python -m unittest tests/test_python_backend.py",
     "client": "python bot_client.py chat",
     "build": "echo 'Ready for deployment'",
-    "test": "node tests/testVercel.js && node tests/testBot.js && node tests/testServerEndpoints.js"
+    "test": "node tests/testVercel.js && node tests/testBot.js && node tests/testServerEndpoints.js && node tests/testAdminApis.js"
   },
   "keywords": [],
   "type": "commonjs",
   "dependencies": {
     "axios": "^1.20.0",
+    "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.3.0",
     "socket.io": "^4.8.3",
+    "sqlite3": "^6.0.1",
     "uuid": "^14.0.2"
   }
 }

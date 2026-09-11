@@ -69,6 +69,49 @@ class BotFlowHandler {
     if (state.startsWith('SUPPORT_')) {
       return this.handleSupportFlow(phone, rawText, state, lang);
     }
+    if (state.startsWith('BOOKING_')) {
+      return this.handleBookingFlow(phone, rawText, state, lang);
+    }
+
+    // Direct booking keyword shortcut
+    if (/^(book|booking|appointment|mulaqat|schedule)$/i.test(rawText)) {
+      return this.startBookingFlow(phone, lang);
+    }
+
+    // Check dynamic auto replies from Admin Panel (Section 5)
+    const autoReply = db.findMatchingReply(rawText);
+    if (autoReply) {
+      const replyContent = (lang === 'hi' && autoReply.response_content_hi)
+        ? autoReply.response_content_hi
+        : ((lang === 'hinglish' && autoReply.response_content_hinglish)
+        ? autoReply.response_content_hinglish
+        : autoReply.response_content);
+      return { replyText: replyContent, mediaUrl: autoReply.media_url, actionTaken: `auto_reply_${autoReply.id}` };
+    }
+
+    // Check dynamic menu items from Bot Builder (Section 4)
+    const dynamicMenu = db.getBotMenuByKey('main_menu');
+    if (dynamicMenu && dynamicMenu.items && /^\d+$/.test(rawText)) {
+      const itemIndex = parseInt(rawText, 10) - 1;
+      const selectedItem = dynamicMenu.items[itemIndex];
+      if (selectedItem) {
+        if (selectedItem.action_type === 'services') return this.sendServicesOverview(phone, lang);
+        if (selectedItem.action_type === 'slot_flow') {
+          if (selectedItem.action_payload === 'software') return this.startSoftwareFlow(phone, lang);
+          if (selectedItem.action_payload === 'sms') return this.startSmsFlow(phone, lang);
+        }
+        if (selectedItem.action_type === 'booking') return this.startBookingFlow(phone, lang);
+        if (selectedItem.action_type === 'quote') return this.startQuoteFlow(phone, lang);
+        if (selectedItem.action_type === 'support') return this.startSupportFlow(phone, lang);
+        if (selectedItem.action_type === 'human_agent') return this.handleHumanHandover(phone, lang);
+        if (selectedItem.action_type === 'reply') {
+          if (selectedItem.action_payload === 'pricing_overview') return this.sendPricingOverview(phone, lang);
+          if (selectedItem.action_payload === 'contact_info') return this.sendContactInfo(phone, lang);
+          const replyText = (lang === 'hi' && selectedItem.label_hi) ? selectedItem.label_hi : (selectedItem.action_payload || selectedItem.label);
+          return { replyText, actionTaken: `menu_item_${selectedItem.id}` };
+        }
+      }
+    }
 
     // Classify user intent if in IDLE state
     const { intent, data } = aiEngine.classifyIntent(rawText, state);
@@ -125,7 +168,42 @@ class BotFlowHandler {
   // ==========================================
   sendMainMenu(phone, lang) {
     const config = db.getBotConfig();
+    const dynamicMenu = db.getBotMenuByKey ? db.getBotMenuByKey('main_menu') : null;
+
+    let isReturning = false;
+    try {
+      const customer = db.getCustomerByPhone ? db.getCustomerByPhone(phone) : null;
+      if (customer && (customer.total_conversations > 1 || customer.total_bookings > 0)) {
+        isReturning = true;
+      }
+    } catch (e) {}
+
     let text = config.welcomeMessage[lang] || config.welcomeMessage.en;
+
+    // If dynamic menu items exist and differ from standard items, dynamically render options list
+    if (dynamicMenu && dynamicMenu.items && dynamicMenu.items.length > 0) {
+      const defaultLabels = ['Our Services', 'Software Solutions', 'SMS Services', 'Pricing & Plans', 'Get a Quote', 'Customer Support', 'Contact Us', 'Talk to a Human'];
+      const isCustomized = dynamicMenu.items.length !== 8 || dynamicMenu.items.some((item, idx) => item.label !== defaultLabels[idx]);
+      
+      if (isCustomized) {
+        const numberEmojis = ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣', '9️⃣', '🔟'];
+        const optionsList = dynamicMenu.items.map((item, idx) => {
+          const icon = numberEmojis[idx] || `${idx + 1}️⃣`;
+          const label = (lang === 'hi' && item.label_hi) ? item.label_hi : ((lang === 'hinglish' && item.label_hinglish) ? item.label_hinglish : item.label);
+          return `${icon} ${label}`;
+        }).join('\n');
+
+        const header = (lang === 'hi') ? `🌟 *Infotech Software SMS* में आपका स्वागत है!\n\nकृपया एक विकल्प चुनें:` :
+                       (lang === 'hinglish') ? `🌟 *Infotech Software SMS* mein aapka swagat hai!\n\nPlease ek option select karein:` :
+                       `🌟 Welcome to *Infotech Software SMS*!\n\nPlease select an option:`;
+        
+        const footer = (lang === 'hi') ? `\n\n_(1 से ${dynamicMenu.items.length} तक का नंबर भेजें या अपनी जरूरत बताएं!)_` :
+                       (lang === 'hinglish') ? `\n\n_(1 se ${dynamicMenu.items.length} tak ka number type karein ya requirement likhein!)_` :
+                       `\n\n_(Reply with a number 1-${dynamicMenu.items.length} or describe what you need!)_`;
+
+        text = `${header}\n\n${optionsList}${footer}`;
+      }
+    }
 
     return {
       replyText: text,
@@ -752,6 +830,144 @@ class BotFlowHandler {
   }
 
   // ==========================================
+  // 7.5. BOOKING & APPOINTMENTS (Section 9)
+  // Multi-step appointment slot-filling flow
+  // ==========================================
+  startBookingFlow(phone, lang) {
+    const conv = db.getConversation(phone);
+    conv.flowState = 'BOOKING_ASK_NAME';
+    conv.flowData = {};
+    db.save();
+
+    const text = lang === 'hi'
+      ? `📅 *अपॉइंटमेंट / सर्विस बुकिंग*\n\nकृपया अपना *पूरा नाम* दर्ज करें:`
+      : lang === 'hinglish'
+      ? `📅 *Appointment / Service Booking*\n\nPlease apna *Full Name* enter karein:`
+      : `📅 *Book a Service / Appointment*\n\nPlease tell us your *Full Name*:`;
+
+    return { replyText: text, actionTaken: 'booking_start' };
+  }
+
+  handleBookingFlow(phone, input, state, lang) {
+    const conv = db.getConversation(phone);
+    const data = conv.flowData || {};
+
+    if (state === 'BOOKING_ASK_NAME') {
+      data.customerName = input;
+      conv.flowState = 'BOOKING_ASK_SERVICE';
+      conv.flowData = data;
+      db.save();
+
+      const services = db.getActiveServices();
+      const servicesList = services.slice(0, 6).map((s, idx) => `${idx + 1}. ${s.name}`).join('\n');
+
+      const text = lang === 'hi'
+        ? `धन्यवाद ${data.customerName}! आप किस सेवा के लिए बुकिंग करना चाहते हैं?\n\n${servicesList}\n\n(नंबर या सेवा का नाम लिखें)`
+        : lang === 'hinglish'
+        ? `Thank you ${data.customerName}! Aap kis service ke liye booking karna chahte hain?\n\n${servicesList}\n\n(Number ya service name type karein)`
+        : `Thank you, ${data.customerName}! Which service would you like to book?\n\n${servicesList}\n\n(Type the number or service name)`;
+
+      return { replyText: text };
+    }
+
+    if (state === 'BOOKING_ASK_SERVICE') {
+      const services = db.getActiveServices();
+      const idx = parseInt(input, 10) - 1;
+      let selected = services[idx]?.name || input;
+      data.serviceName = selected;
+      conv.flowState = 'BOOKING_ASK_DATE';
+      conv.flowData = data;
+      db.save();
+
+      const text = lang === 'hi'
+        ? `कृपया अपनी पसंदीदा *तारीख* दर्ज करें (उदा. 2026-09-15 या कल):`
+        : lang === 'hinglish'
+        ? `Please apni preferred *Date* enter karein (e.g. 2026-09-15 ya Tomorrow):`
+        : `Please enter your preferred *Date* (e.g. YYYY-MM-DD or Tomorrow):`;
+
+      return { replyText: text };
+    }
+
+    if (state === 'BOOKING_ASK_DATE') {
+      data.bookingDate = input;
+      conv.flowState = 'BOOKING_ASK_TIME';
+      conv.flowData = data;
+      db.save();
+
+      const text = lang === 'hi'
+        ? `पसंदीदा *समय* क्या होगा? (उदा. 11:00 AM या 4:00 PM):`
+        : lang === 'hinglish'
+        ? `Preferred *Time* kya hoga? (e.g. 11:00 AM ya 4:00 PM):`
+        : `What is your preferred *Time*? (e.g. 11:00 AM or 4:00 PM):`;
+
+      return { replyText: text };
+    }
+
+    if (state === 'BOOKING_ASK_TIME') {
+      data.bookingTime = input;
+      conv.flowState = 'BOOKING_ASK_NOTES';
+      conv.flowData = data;
+      db.save();
+
+      const text = lang === 'hi'
+        ? `कोई विशेष टिप्पणी या आवश्यकता? (या 'कोई नहीं' लिखें):`
+        : lang === 'hinglish'
+        ? `Koi special requirement ya note? (ya 'None' likhein):`
+        : `Any special notes or requirements? (or reply 'None'):`;
+
+      return { replyText: text };
+    }
+
+    if (state === 'BOOKING_ASK_NOTES') {
+      data.notes = input;
+      conv.flowState = 'BOOKING_CONFIRM';
+      conv.flowData = data;
+      db.save();
+
+      const text = lang === 'hi'
+        ? `📋 *कृपया बुकिंग विवरण की पुष्टि करें:*\n\n• *नाम:* ${data.customerName}\n• *सेवा:* ${data.serviceName}\n• *तारीख:* ${data.bookingDate}\n• *समय:* ${data.bookingTime}\n• *नोट्स:* ${data.notes}\n\nपुष्टि करने के लिए *1* भेजें\nरद्द करने के लिए *2* भेजें`
+        : lang === 'hinglish'
+        ? `📋 *Please verify your booking details:*\n\n• *Name:* ${data.customerName}\n• *Service:* ${data.serviceName}\n• *Date:* ${data.bookingDate}\n• *Time:* ${data.bookingTime}\n• *Notes:* ${data.notes}\n\nConfirm karne ke liye *1* bhejein\nCancel karne ke liye *2* bhejein`
+        : `📋 *Please verify your booking details:*\n\n• *Name:* ${data.customerName}\n• *Service:* ${data.serviceName}\n• *Date:* ${data.bookingDate}\n• *Time:* ${data.bookingTime}\n• *Notes:* ${data.notes}\n\nReply *1* to Confirm & Submit\nReply *2* to Cancel / Restart`;
+
+      return { replyText: text };
+    }
+
+    if (state === 'BOOKING_CONFIRM') {
+      if (input === '1') {
+        const booking = db.createBooking({
+          customerName: data.customerName,
+          customerPhone: phone,
+          serviceName: data.serviceName,
+          bookingDate: data.bookingDate,
+          bookingTime: data.bookingTime,
+          notes: data.notes
+        });
+
+        db.resetConversationFlow(phone);
+        socketManager.emitEvent('new_booking', booking);
+        socketManager.emitEvent('metrics_updated', db.getDashboardMetrics());
+
+        const text = lang === 'hi'
+          ? `✅ *आपकी बुकिंग सफलतापूर्वक प्राप्त हो गई है!*\n\n• *बुकिंग नंबर:* *${booking.booking_number}*\n• *सेवा:* ${booking.service_name}\n• *तारीख:* ${booking.booking_date} (${booking.booking_time})\n• *स्थिति:* पेंडिंग (पुष्टि जल्द होगी)\n\nमुख्य मेन्यू के लिए *0* टाइप करें।`
+          : lang === 'hinglish'
+          ? `✅ *Aapki Booking Receive Ho Gayi Hai!*\n\n• *Booking Ref:* *${booking.booking_number}*\n• *Service:* ${booking.service_name}\n• *Date:* ${booking.booking_date} (${booking.booking_time})\n• *Status:* Pending (Confirmation jald aayega)\n\nMain menu ke liye *0* type karein.`
+          : `✅ *Booking Request Received Successfully!*\n\n• *Booking Ref:* *${booking.booking_number}*\n• *Service:* ${booking.service_name}\n• *Date:* ${booking.booking_date} (${booking.booking_time})\n• *Status:* Pending Confirmation\n\nOur team has been notified. Type *0* or *Menu* for the main menu.`;
+
+        return { replyText: text, actionTaken: 'booking_created' };
+      } else {
+        db.resetConversationFlow(phone);
+        return {
+          replyText: 'Booking request cancelled. Type *0* or *Menu* to return to the main menu.',
+          actionTaken: 'booking_cancelled'
+        };
+      }
+    }
+
+    return this.sendFallback(phone, lang);
+  }
+
+  // ==========================================
   // 8. CONTACT US
   // Verified business contact details
   // ==========================================
@@ -800,15 +1016,30 @@ class BotFlowHandler {
   // Sets conversation flag & alerts dashboard
   // ==========================================
   handleHumanHandover(phone, lang) {
-    const conv = db.getConversation(phone);
-    db.updateConversation(phone, { humanAgentTakeover: true });
+    const availableAgent = db.findAvailableAgent();
+    const assignedAgentId = availableAgent ? availableAgent.id : null;
+
+    const conv = db.updateConversation(phone, {
+      humanAgentTakeover: true,
+      assignedAgentId,
+      status: 'assigned',
+      flowState: 'IDLE'
+    });
 
     const config = db.getBotConfig();
     const replyText = config.humanHandoverMessage?.[lang] || config.humanHandoverMessage?.en;
 
+    db.createNotification({
+      title: 'Human Agent Takeover',
+      message: `Customer at ${phone} requested human assistance.${availableAgent ? ` Assigned to ${availableAgent.name}.` : ''}`,
+      type: 'agent_assignment',
+      link: '/#livechat'
+    });
+
     // Alert dashboard via WebSocket
     socketManager.emitEvent('human_handover_requested', {
       phone,
+      agentId: assignedAgentId,
       customerName: conv.name || 'Valued Customer',
       timestamp: new Date().toISOString()
     });

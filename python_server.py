@@ -19,7 +19,14 @@ from dotenv import load_dotenv
 load_dotenv()
 
 if __name__ == "__main__":
-    port = int(os.getenv("PORT", "8000"))
+    if len(sys.argv) > 1 and sys.argv[1].isdigit():
+        port = int(sys.argv[1])
+    elif os.getenv("PYTHON_PORT"):
+        port = int(os.getenv("PYTHON_PORT"))
+    elif os.getenv("PORT") and os.getenv("PORT") != "3000":
+        port = int(os.getenv("PORT"))
+    else:
+        port = 8000
     host = os.getenv("HOST", "0.0.0.0")
 
     print("=" * 60)

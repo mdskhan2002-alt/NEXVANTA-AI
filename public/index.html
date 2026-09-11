@@ -34,6 +34,11 @@
 
     <!-- Quick Actions Header -->
     <div class="flex items-center space-x-3">
+      <a href="/admin.html" class="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-sm font-medium transition flex items-center gap-2 shadow-sm" title="Launch dedicated Super Admin & RBAC Console">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span>Admin Console</span>
+      </a>
+
       <button onclick="switchTab('simulator')" class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-sm font-medium transition flex items-center gap-2 shadow-sm">
         <i class="fa-solid fa-mobile-screen"></i>
         <span>Open WhatsApp Simulator</span>
@@ -48,12 +53,12 @@
 
       <div class="h-6 w-px bg-slate-700"></div>
 
-      <div class="flex items-center gap-2">
+      <a href="/admin.html" class="flex items-center gap-2 hover:opacity-80 transition" title="Go to Admin Portal">
         <div class="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center text-white text-xs font-semibold">
           AD
         </div>
         <span class="text-sm font-medium text-slate-200">Admin</span>
-      </div>
+      </a>
     </div>
   </header>
 

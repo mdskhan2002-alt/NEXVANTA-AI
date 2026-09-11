@@ -119,6 +119,59 @@ class TestPythonBackend(unittest.TestCase):
         self.assertTrue(data.get("success"))
         self.assertIn("totalLeads", data.get("metrics", {}))
 
+    # 9. ADMIN AUTHENTICATION LOGIN & /ME
+    def test_admin_auth_and_protected_route(self):
+        # Test Login
+        login_res = self.client.post("/api/auth/login", json={
+            "email": "admin@infotech.com",
+            "password": "Admin@123456"
+        })
+        self.assertEqual(login_res.status_code, 200)
+        data = login_res.json()
+        self.assertTrue(data.get("success"))
+        self.assertIn("token", data)
+        token = data["token"]
+        self.assertEqual(data["admin"]["email"], "admin@infotech.com")
+
+        # Test Protected /me
+        me_res = self.client.get("/api/auth/me", headers={"Authorization": f"Bearer {token}"})
+        self.assertEqual(me_res.status_code, 200)
+        me_data = me_res.json()
+        self.assertTrue(me_data.get("success"))
+        self.assertEqual(me_data["admin"]["email"], "admin@infotech.com")
+
+    # 10. DYNAMIC BOT BUILDER MENUS (GET)
+    def test_bot_menus_endpoint(self):
+        res = self.client.get("/api/bot/menus")
+        self.assertEqual(res.status_code, 200)
+        data = res.json()
+        self.assertTrue(data.get("success"))
+        self.assertIsInstance(data.get("menus"), list)
+
+    # 11. BOOKINGS ENDPOINT (GET)
+    def test_bookings_endpoint(self):
+        res = self.client.get("/api/bookings")
+        self.assertEqual(res.status_code, 200)
+        data = res.json()
+        self.assertTrue(data.get("success"))
+        self.assertIsInstance(data.get("bookings"), list)
+
+    # 12. ANALYTICS ENDPOINT (GET)
+    def test_analytics_endpoint(self):
+        res = self.client.get("/api/analytics?range=7d")
+        self.assertEqual(res.status_code, 200)
+        data = res.json()
+        self.assertTrue(data.get("success"))
+        self.assertIn("metrics", data)
+        self.assertIn("charts", data)
+
+    # 13. ADMIN REDIRECT ENDPOINT (GET)
+    def test_admin_redirect(self):
+        res = self.client.get("/admin", follow_redirects=False)
+        self.assertEqual(res.status_code, 307)
+        self.assertEqual(res.headers.get("location"), "/#dashboard")
+
 
 if __name__ == "__main__":
     unittest.main()
+

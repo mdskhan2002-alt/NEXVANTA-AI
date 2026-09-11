@@ -2,17 +2,39 @@ require('dotenv').config();
 const express = require('express');
 const path = require('path');
 const cors = require('cors');
+const fs = require('fs');
 
+// Existing Routes
 const webhookRoutes = require('./routes/webhook');
 const adminApiRoutes = require('./routes/adminApi');
 const simulatorApiRoutes = require('./routes/simulatorApi');
+
+// New Production Routes (Section 25)
+const authRoutes = require('./routes/authRoutes');
+const adminManagementRoutes = require('./routes/adminManagementRoutes');
+const roleRoutes = require('./routes/roleRoutes');
+const permissionRoutes = require('./routes/permissionRoutes');
+const botRoutes = require('./routes/botRoutes');
+const customerRoutes = require('./routes/customerRoutes');
+const conversationRoutes = require('./routes/conversationRoutes');
+const bookingRoutes = require('./routes/bookingRoutes');
+const serviceRoutes = require('./routes/serviceRoutes');
+const agentRoutes = require('./routes/agentRoutes');
+const mediaRoutes = require('./routes/mediaRoutes');
+const broadcastRoutes = require('./routes/broadcastRoutes');
+const notificationRoutes = require('./routes/notificationRoutes');
+const reviewRoutes = require('./routes/reviewRoutes');
+const analyticsRoutes = require('./routes/analyticsRoutes');
+const settingsRoutes = require('./routes/settingsRoutes');
+const auditLogRoutes = require('./routes/auditLogRoutes');
+const whatsappRoutes = require('./routes/whatsappRoutes');
 
 const app = express();
 
 // Middleware
 app.use(cors());
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json({ limit: '20mb' }));
+app.use(express.urlencoded({ extended: true, limit: '20mb' }));
 
 // Handle Vercel rewrite headers if request path was forwarded
 app.use((req, res, next) => {
@@ -23,12 +45,34 @@ app.use((req, res, next) => {
   next();
 });
 
-// Serve static frontend files from 'public'
+// Serve static frontend files from 'public' (including uploads)
 app.use(express.static(path.join(__dirname, '../public')));
 
-// Mount API routes
+// Mount Webhook Routes (/webhook & /api/webhook)
 app.use('/webhook', webhookRoutes);
+app.use('/api/webhook', webhookRoutes);
+
+// Mount All REST APIs (Section 25)
+app.use('/api/auth', authRoutes);
 app.use('/api/admin', adminApiRoutes);
+app.use('/api/admins', adminManagementRoutes);
+app.use('/api/roles', roleRoutes);
+app.use('/api/permissions', permissionRoutes);
+app.use('/api/bot', botRoutes);
+app.use('/api/customers', customerRoutes);
+app.use('/api/conversations', conversationRoutes);
+app.use('/api/messages', conversationRoutes);
+app.use('/api/bookings', bookingRoutes);
+app.use('/api/services', serviceRoutes);
+app.use('/api/agents', agentRoutes);
+app.use('/api/media', mediaRoutes);
+app.use('/api/broadcasts', broadcastRoutes);
+app.use('/api/notifications', notificationRoutes);
+app.use('/api/reviews', reviewRoutes);
+app.use('/api/analytics', analyticsRoutes);
+app.use('/api/settings', settingsRoutes);
+app.use('/api/audit-logs', auditLogRoutes);
+app.use('/api/whatsapp', whatsappRoutes);
 app.use('/api/simulator', simulatorApiRoutes);
 
 // Health check endpoint for cloud platforms & uptime monitoring
@@ -49,8 +93,6 @@ app.get('/admin', (req, res) => {
   res.redirect('/#dashboard');
 });
 
-const fs = require('fs');
-
 // Catch-all route to serve SPA frontend safely
 app.use((req, res) => {
   if (req.path.startsWith('/api') || req.path.startsWith('/webhook')) {
@@ -64,13 +106,15 @@ app.use((req, res) => {
   }
 });
 
-// Global error handler so Lambda never crashes with FUNCTION_INVOCATION_FAILED
+// Global error handler
 app.use((err, req, res, next) => {
   console.error('[Application Error]:', err);
   if (!res.headersSent) {
-    res.status(500).json({ error: 'Internal Server Error', message: err.message });
+    res.status(err.status || 500).json({
+      error: 'Internal Server Error',
+      message: process.env.NODE_ENV === 'production' ? 'An unexpected server error occurred' : err.message
+    });
   }
 });
 
 module.exports = app;
-
