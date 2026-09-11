@@ -2,22 +2,22 @@
   "version": 2,
   "builds": [
     {
-      "src": "api/python_index.py",
+      "src": "python_backend/python_index.py",
       "use": "@vercel/python"
     }
   ],
   "routes": [
     {
       "src": "/webhook(.*)",
-      "dest": "api/python_index.py"
+      "dest": "python_backend/python_index.py"
     },
     {
       "src": "/api/(.*)",
-      "dest": "api/python_index.py"
+      "dest": "python_backend/python_index.py"
     },
     {
       "src": "/health",
-      "dest": "api/python_index.py"
+      "dest": "python_backend/python_index.py"
     },
     {
       "src": "/chat",

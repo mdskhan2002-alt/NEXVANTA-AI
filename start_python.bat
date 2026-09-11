@@ -11,7 +11,11 @@ if exist ".venv\Scripts\python.exe" (
 )
 
 echo Checking Python environment...
-"%PYTHON_EXEC%" -m pip install -r requirements.txt --quiet
+if exist "python_backend\requirements.txt" (
+    "%PYTHON_EXEC%" -m pip install -r python_backend\requirements.txt --quiet
+) else if exist "requirements.txt" (
+    "%PYTHON_EXEC%" -m pip install -r requirements.txt --quiet
+)
 
 echo.
 echo Opening Chat Simulator at http://localhost:8000 ...
