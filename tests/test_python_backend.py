@@ -5,6 +5,7 @@ Runs with standard library: python -m unittest tests/test_python_backend.py
 import os
 import sys
 import unittest
+
 from fastapi.testclient import TestClient
 
 # Ensure root workspace is on python path
@@ -12,10 +13,10 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if BASE_DIR not in sys.path:
     sys.path.insert(0, BASE_DIR)
 
-from python_backend.language_detector import detect_language
 from python_backend.ai_engine import ai_engine
-from python_backend.database import db
 from python_backend.bot_flow import bot_flow_handler
+from python_backend.database import db
+from python_backend.language_detector import detect_language
 from python_backend.main import app
 
 
@@ -82,94 +83,94 @@ class TestPythonBackend(unittest.TestCase):
     # 5. FASTAPI WEBHOOK VERIFICATION (GET)
     def test_webhook_get_verification(self):
         challenge = "CHALLENGE_STRING_7788"
-        response = self.client.get("/webhook", params={
+        response = self.client.get("/webhook", params={ # type: ignore
             "hub.mode": "subscribe",
             "hub.verify_token": "infotech_verify_token_2026",
             "hub.challenge": challenge
         })
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.text, challenge)
+        self.assertEqual(response.status_code, 200) # type: ignore
+        self.assertEqual(response.text, challenge) # type: ignore
 
     # 6. FASTAPI WEBHOOK WRONG TOKEN (GET)
     def test_webhook_get_invalid_token(self):
-        response = self.client.get("/webhook", params={
+        response = self.client.get("/webhook", params={ # type: ignore
             "hub.mode": "subscribe",
             "hub.verify_token": "WRONG_TOKEN",
             "hub.challenge": "123"
         })
-        self.assertEqual(response.status_code, 403)
+        self.assertEqual(response.status_code, 403) # type: ignore
 
     # 7. FASTAPI SIMULATOR CHAT (POST)
     def test_simulator_chat_endpoint(self):
-        response = self.client.post("/api/simulator/send", json={
+        response = self.client.post("/api/simulator/send", json={ # type: ignore
             "phone": "918888777766",
             "text": "Hello, send main menu",
             "customerName": "Test Customer"
         })
-        self.assertEqual(response.status_code, 200)
-        data = response.json()
-        self.assertTrue(data.get("success"))
-        self.assertIsNotNone(data.get("botReply"))
+        self.assertEqual(response.status_code, 200) # type: ignore
+        data = response.json() # type: ignore
+        self.assertTrue(data.get("success")) # type: ignore
+        self.assertIsNotNone(data.get("botReply")) # type: ignore
 
     # 8. FASTAPI ADMIN METRICS (GET)
     def test_admin_metrics_endpoint(self):
-        response = self.client.get("/api/admin/metrics")
-        self.assertEqual(response.status_code, 200)
-        data = response.json()
-        self.assertTrue(data.get("success"))
-        self.assertIn("totalLeads", data.get("metrics", {}))
+        response = self.client.get("/api/admin/metrics") # type: ignore
+        self.assertEqual(response.status_code, 200) # type: ignore
+        data = response.json() # type: ignore
+        self.assertTrue(data.get("success")) # type: ignore
+        self.assertIn("totalLeads", data.get("metrics", {})) # type: ignore
 
     # 9. ADMIN AUTHENTICATION LOGIN & /ME
     def test_admin_auth_and_protected_route(self):
         # Test Login
-        login_res = self.client.post("/api/auth/login", json={
+        login_res = self.client.post("/api/auth/login", json={ # type: ignore
             "email": "admin@infotech.com",
             "password": "Admin@123456"
         })
-        self.assertEqual(login_res.status_code, 200)
-        data = login_res.json()
-        self.assertTrue(data.get("success"))
-        self.assertIn("token", data)
-        token = data["token"]
+        self.assertEqual(login_res.status_code, 200) # type: ignore
+        data = login_res.json() # type: ignore
+        self.assertTrue(data.get("success")) # type: ignore
+        self.assertIn("token", data) # type: ignore
+        token = data["token"] # type: ignore
         self.assertEqual(data["admin"]["email"], "admin@infotech.com")
 
         # Test Protected /me
-        me_res = self.client.get("/api/auth/me", headers={"Authorization": f"Bearer {token}"})
-        self.assertEqual(me_res.status_code, 200)
-        me_data = me_res.json()
-        self.assertTrue(me_data.get("success"))
+        me_res = self.client.get("/api/auth/me", headers={"Authorization": f"Bearer {token}"}) # type: ignore
+        self.assertEqual(me_res.status_code, 200) # type: ignore
+        me_data = me_res.json() # type: ignore
+        self.assertTrue(me_data.get("success")) # type: ignore
         self.assertEqual(me_data["admin"]["email"], "admin@infotech.com")
 
     # 10. DYNAMIC BOT BUILDER MENUS (GET)
     def test_bot_menus_endpoint(self):
-        res = self.client.get("/api/bot/menus")
-        self.assertEqual(res.status_code, 200)
-        data = res.json()
-        self.assertTrue(data.get("success"))
-        self.assertIsInstance(data.get("menus"), list)
+        res = self.client.get("/api/bot/menus") # type: ignore
+        self.assertEqual(res.status_code, 200) # type: ignore
+        data = res.json() # type: ignore
+        self.assertTrue(data.get("success")) # type: ignore
+        self.assertIsInstance(data.get("menus"), list) # type: ignore
 
     # 11. BOOKINGS ENDPOINT (GET)
     def test_bookings_endpoint(self):
-        res = self.client.get("/api/bookings")
-        self.assertEqual(res.status_code, 200)
-        data = res.json()
-        self.assertTrue(data.get("success"))
-        self.assertIsInstance(data.get("bookings"), list)
+        res = self.client.get("/api/bookings") # type: ignore
+        self.assertEqual(res.status_code, 200) # type: ignore
+        data = res.json() # type: ignore
+        self.assertTrue(data.get("success")) # type: ignore
+        self.assertIsInstance(data.get("bookings"), list) # type: ignore
 
     # 12. ANALYTICS ENDPOINT (GET)
     def test_analytics_endpoint(self):
-        res = self.client.get("/api/analytics?range=7d")
-        self.assertEqual(res.status_code, 200)
-        data = res.json()
-        self.assertTrue(data.get("success"))
-        self.assertIn("metrics", data)
-        self.assertIn("charts", data)
+        res = self.client.get("/api/analytics?range=7d") # type: ignore
+        self.assertEqual(res.status_code, 200) # type: ignore
+        data = res.json() # type: ignore
+        self.assertTrue(data.get("success")) # type: ignore
+        self.assertIn("metrics", data) # type: ignore
+        self.assertIn("charts", data) # type: ignore
 
     # 13. ADMIN REDIRECT ENDPOINT (GET)
     def test_admin_redirect(self):
-        res = self.client.get("/admin", follow_redirects=False)
-        self.assertEqual(res.status_code, 307)
-        self.assertEqual(res.headers.get("location"), "/#dashboard")
+        res = self.client.get("/admin", follow_redirects=False) # type: ignore
+        self.assertEqual(res.status_code, 307) # type: ignore
+        self.assertEqual(res.headers.get("location"), "/#dashboard") # type: ignore
 
 
 if __name__ == "__main__":

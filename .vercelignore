@@ -7,3 +7,8 @@ Procfile
 render.yaml
 start.bat
 *.log
+api/python_index.py
+python_backend/
+python_server.py
+bot_client.py
+requirements.txt

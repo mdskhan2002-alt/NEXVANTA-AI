@@ -389,12 +389,12 @@
       "mobile": "919810010076",
       "businessName": "",
       "serviceRequired": "Enterprise ERP & Billing",
-      "requirements": "Customer requested 3 user licenses and barcode scanner",
+      "requirements": "Updated via Admin Editing Test",
       "usersCount": "",
       "budget": "",
-      "status": "Confirmed",
+      "status": "confirmed",
       "createdAt": "2026-09-23T06:29:00.770Z",
-      "notes": "Customer requested 3 user licenses and barcode scanner"
+      "notes": "Updated via Admin Editing Test"
     },
     {
       "id": "BK-1053",
@@ -772,6 +772,19 @@
       "status": "Completed",
       "createdAt": "2026-09-11T01:14:33.408Z",
       "notes": "Location: Gorakhpur. Plan: ₹6,999/yr. Requirement: Demonstration for 3 counters & barcode scanner integration."
+    },
+    {
+      "id": "LEAD-1160",
+      "name": "Rohan Verma",
+      "mobile": "919999999002",
+      "businessName": "",
+      "serviceRequired": "Software: Billing & Invoicing Software",
+      "requirements": "Users: 3 counters | Notes: Need thermal printer and barcode scanner",
+      "usersCount": "",
+      "budget": "",
+      "status": "Pending",
+      "createdAt": "2026-09-11 11:57:05",
+      "notes": "Users: 3 counters | Notes: Need thermal printer and barcode scanner"
     },
     {
       "id": "BK-1083",
@@ -2449,6 +2462,20 @@
       "status": "Confirmed",
       "createdAt": "2026-08-10T18:16:05.989Z",
       "notes": "Location: Agra. Plan: ₹12,000/yr. Requirement: Demonstration for 3 counters & barcode scanner integration."
+    },
+    {
+      "id": "LEAD-1005",
+      "name": "Vikram Malhotra",
+      "mobile": "919111222333",
+      "businessName": "Malhotra Textiles",
+      "serviceRequired": "Software: Custom ERP Software",
+      "requirements": "Users: 15-25 | Notes: Need inventory and GST invoicing",
+      "usersCount": "15-25",
+      "budget": "",
+      "status": "New",
+      "source": "whatsapp",
+      "notes": "",
+      "createdAt": "2026-09-11T11:57:27.235561+00:00"
     }
   ],
   "tickets": [
@@ -2462,8 +2489,8 @@
       "priority": "Medium",
       "status": "Open",
       "adminNotes": "Assigned to telecom integration desk.",
-      "createdAt": "2026-09-10T16:45:08.263Z",
-      "updatedAt": "2026-09-10T16:45:08.263Z"
+      "createdAt": "2026-09-11T07:57:07.289Z",
+      "updatedAt": "2026-09-11T07:57:07.289Z"
     },
     {
       "id": "TICK-1002",
@@ -2475,8 +2502,8 @@
       "priority": "Low",
       "status": "Resolved",
       "adminNotes": "Resolved via AnyDesk remote session.",
-      "createdAt": "2026-09-08T20:45:08.263Z",
-      "updatedAt": "2026-09-09T20:45:08.263Z"
+      "createdAt": "2026-09-09T11:57:07.289Z",
+      "updatedAt": "2026-09-10T11:57:07.289Z"
     }
   ],
   "conversations": {
@@ -2496,7 +2523,9 @@
       "unreadCount": 0,
       "lastMessage": "",
       "lastMessageAt": "2026-09-10T08:57:04.566251+00:00",
-      "createdAt": "2026-09-10T08:57:04.566251+00:00"
+      "createdAt": "2026-09-10T08:57:04.566251+00:00",
+      "flowState": "IDLE",
+      "flowData": {}
     },
     "919999888877": {
       "phone": "919999888877",
@@ -2565,19 +2594,20 @@
       "phone": "919876543210",
       "status": "open",
       "humanAgentTakeover": false,
-      "unreadCount": 2,
+      "unreadCount": 3,
       "lastMessage": "🏢 *Infotech Software SMS - Our Services:*\n\n💻 *Software Solutions:*\n• *Enterprise Cloud Billing Suite (Edited)*: Multi-counter GST billing with thermal printer integration\n• *CRM Software*: Customer Relationship Management with automated lead capturing and sales pipeline.\n• *GST Billing & Invoicing Software*: Fast, user-friendly billing software for retail shops, wholesalers, and distributors.\n• *School & Hospital Management Systems*: Dedicated ERP solutions for educational institutes, clinics, and multi-specialty hospitals.\n• *Custom Web & Mobile App Development*: Tailor-made software, responsive web portals, and Android/iOS apps built to your exact specs.\n\n📲 *Enterprise SMS & Messaging:*\n• *Promotional SMS*: High-speed bulk SMS delivery for marketing offers, festive sales, and promotions.\n• *Transactional SMS*: Instant delivery 24 hours a day for order confirmations, booking receipts, and account alerts.\n• *OTP SMS Service*: Ultra-fast 2 to 4-second delivery for login authentications, passwords, and verifications.\n• *Bulk SMS Gateway & Portal*: Feature-rich web dashboard and desktop software to upload Excel files and blast SMS effortlessly.\n• *SMS API & WhatsApp API Integration*: Developer-friendly REST API for seamless integration with any website, CRM, or billing software.\n\n📌 *Next Steps:*\nReply *2* for Software Solutions Enquiry\nReply *3* for SMS Services & Packages\nReply *5* to Get a Custom Quote\nReply *0* for Main Menu",
-      "lastMessageAt": "2026-09-10 20:45:09",
+      "lastMessageAt": "2026-09-11 11:57:08",
       "createdAt": "2026-09-10 14:33:27"
     },
     "918888777766": {
       "phone": "918888777766",
       "status": "open",
       "humanAgentTakeover": false,
-      "unreadCount": 0,
-      "lastMessage": "",
-      "lastMessageAt": "2026-09-10 14:33:27",
-      "createdAt": "2026-09-10 14:33:27"
+      "unreadCount": 1,
+      "lastMessage": "🌟 Welcome to *Infotech Software SMS*!\n\nThank you for contacting us. How can we help you today?\n\nPlease select an option:\n\n1️⃣ Our Services\n2️⃣ Software Solutions\n3️⃣ SMS Services\n4️⃣ Pricing & Plans\n5️⃣ Get a Quote\n6️⃣ Customer Support\n7️⃣ Contact Us\n8️⃣ Talk to a Human\n\n_(Reply with a number 1-8 or describe what you need in English, Hindi, or Hinglish!)_",
+      "lastMessageAt": "2026-09-11T11:57:26.465147+00:00",
+      "createdAt": "2026-09-10 14:33:27",
+      "name": "Test Customer"
     },
     "919999111222": {
       "phone": "919999111222",
@@ -2645,11 +2675,13 @@
     "919000111222": {
       "phone": "919000111222",
       "status": "assigned",
-      "humanAgentTakeover": true,
+      "humanAgentTakeover": false,
       "unreadCount": 0,
       "lastMessage": "hi",
       "lastMessageAt": "2026-09-10 16:13:49",
-      "createdAt": "2026-09-10T14:39:01.317627+00:00"
+      "createdAt": "2026-09-10T14:39:01.317627+00:00",
+      "flowState": "IDLE",
+      "flowData": {}
     },
     "919810010001": {
       "phone": "919810010001",
@@ -3607,6 +3639,42 @@
     }
   },
   "messages": [
+    {
+      "id": "msg_1789112756005_08fc68",
+      "conversationPhone": "918888777766",
+      "direction": "outbound",
+      "senderType": "bot",
+      "text": "🌟 Welcome to *Infotech Software SMS*!\n\nThank you for contacting us. How can we help you today?\n\nPlease select an option:\n\n1️⃣ Our Services\n2️⃣ Software Solutions\n3️⃣ SMS Services\n4️⃣ Pricing & Plans\n5️⃣ Get a Quote\n6️⃣ Customer Support\n7️⃣ Contact Us\n8️⃣ Talk to a Human\n\n_(Reply with a number 1-8 or describe what you need in English, Hindi, or Hinglish!)_",
+      "messageType": "text",
+      "timestamp": "2026-09-11T07:45:56.005204+00:00"
+    },
+    {
+      "id": "msg_1789112755895_9cb93c",
+      "conversationPhone": "918888777766",
+      "direction": "inbound",
+      "senderType": "customer",
+      "text": "Hello, send main menu",
+      "messageType": "text",
+      "timestamp": "2026-09-11T07:45:55.895871+00:00"
+    },
+    {
+      "id": "msg_7cf619a4-e037-4968-8b89-1b9dde03dbea",
+      "conversationPhone": "919876543210",
+      "direction": "outbound",
+      "senderType": "bot",
+      "text": "🏢 *Infotech Software SMS - Our Services:*\n\n💻 *Software Solutions:*\n• *Enterprise Cloud Billing Suite (Edited)*: Multi-counter GST billing with thermal printer integration\n• *CRM Software*: Customer Relationship Management with automated lead capturing and sales pipeline.\n• *GST Billing & Invoicing Software*: Fast, user-friendly billing software for retail shops, wholesalers, and distributors.\n• *School & Hospital Management Systems*: Dedicated ERP solutions for educational institutes, clinics, and multi-specialty hospitals.\n• *Custom Web & Mobile App Development*: Tailor-made software, responsive web portals, and Android/iOS apps built to your exact specs.\n\n📲 *Enterprise SMS & Messaging:*\n• *Promotional SMS*: High-speed bulk SMS delivery for marketing offers, festive sales, and promotions.\n• *Transactional SMS*: Instant delivery 24 hours a day for order confirmations, booking receipts, and account alerts.\n• *OTP SMS Service*: Ultra-fast 2 to 4-second delivery for login authentications, passwords, and verifications.\n• *Bulk SMS Gateway & Portal*: Feature-rich web dashboard and desktop software to upload Excel files and blast SMS effortlessly.\n• *SMS API & WhatsApp API Integration*: Developer-friendly REST API for seamless integration with any website, CRM, or billing software.\n\n📌 *Next Steps:*\nReply *2* for Software Solutions Enquiry\nReply *3* for SMS Services & Packages\nReply *5* to Get a Custom Quote\nReply *0* for Main Menu",
+      "messageType": "text",
+      "timestamp": "2026-09-11 11:57:08"
+    },
+    {
+      "id": "msg_46deecfe-5b13-4f71-ab29-4fd55ad27d51",
+      "conversationPhone": "919876543210",
+      "direction": "inbound",
+      "senderType": "customer",
+      "text": "1",
+      "messageType": "text",
+      "timestamp": "2026-09-11 11:57:08"
+    },
     {
       "id": "msg_1789070300327_599f2d",
       "conversationPhone": "918888777766",
@@ -5372,40 +5440,26 @@
       "timestamp": "2026-09-10 18:30:36"
     },
     {
-      "id": "msg_2c3f8bb8-c1ef-4a10-bcb4-0d7882d6dde0",
-      "conversationPhone": "919876543210",
+      "id": "msg_1789127846252_70e8df",
+      "conversationPhone": "918888777766",
+      "direction": "inbound",
+      "senderType": "customer",
+      "text": "Hello, send main menu",
+      "messageType": "text",
+      "rawPayload": null,
+      "timestamp": "2026-09-11T11:57:26.252631+00:00"
+    },
+    {
+      "id": "msg_1789127846465_55372d",
+      "conversationPhone": "918888777766",
       "direction": "outbound",
       "senderType": "bot",
       "text": "🌟 Welcome to *Infotech Software SMS*!\n\nThank you for contacting us. How can we help you today?\n\nPlease select an option:\n\n1️⃣ Our Services\n2️⃣ Software Solutions\n3️⃣ SMS Services\n4️⃣ Pricing & Plans\n5️⃣ Get a Quote\n6️⃣ Customer Support\n7️⃣ Contact Us\n8️⃣ Talk to a Human\n\n_(Reply with a number 1-8 or describe what you need in English, Hindi, or Hinglish!)_",
       "messageType": "text",
-      "timestamp": "2026-09-10 18:30:36"
-    },
-    {
-      "id": "msg_183e4dda-f23d-4f9b-bfec-90c555aa50d3",
-      "conversationPhone": "919876543210",
-      "direction": "inbound",
-      "senderType": "customer",
-      "text": "Hello",
-      "messageType": "text",
-      "timestamp": "2026-09-10 18:30:36"
-    },
-    {
-      "id": "msg_89a1cccd-1497-413a-bf23-82d24e0a16a7",
-      "conversationPhone": "919876543210",
-      "direction": "outbound",
-      "senderType": "bot",
-      "text": "🏢 *Infotech Software SMS - Our Services:*\n\n💻 *Software Solutions:*\n• *ERP Software Solutions*: Comprehensive Enterprise Resource Planning for manufacturing, inventory & finance.\n• *CRM Software*: Customer Relationship Management with automated lead capturing and sales pipeline.\n• *GST Billing & Invoicing Software*: Fast, user-friendly billing software for retail shops, wholesalers, and distributors.\n• *School & Hospital Management Systems*: Dedicated ERP solutions for educational institutes, clinics, and multi-specialty hospitals.\n• *Custom Web & Mobile App Development*: Tailor-made software, responsive web portals, and Android/iOS apps built to your exact specs.\n\n📲 *Enterprise SMS & Messaging:*\n• *Promotional SMS*: High-speed bulk SMS delivery for marketing offers, festive sales, and promotions.\n• *Transactional SMS*: Instant delivery 24 hours a day for order confirmations, booking receipts, and account alerts.\n• *OTP SMS Service*: Ultra-fast 2 to 4-second delivery for login authentications, passwords, and verifications.\n• *Bulk SMS Gateway & Portal*: Feature-rich web dashboard and desktop software to upload Excel files and blast SMS effortlessly.\n• *SMS API & WhatsApp API Integration*: Developer-friendly REST API for seamless integration with any website, CRM, or billing software.\n\n📌 *Next Steps:*\nReply *2* for Software Solutions Enquiry\nReply *3* for SMS Services & Packages\nReply *5* to Get a Custom Quote\nReply *0* for Main Menu",
-      "messageType": "text",
-      "timestamp": "2026-09-10 18:28:34"
-    },
-    {
-      "id": "msg_75fb0d1a-f4a8-49c7-90f7-d222ebbde64c",
-      "conversationPhone": "919876543210",
-      "direction": "inbound",
-      "senderType": "customer",
-      "text": "1",
-      "messageType": "text",
-      "timestamp": "2026-09-10 18:28:34"
+      "rawPayload": null,
+      "timestamp": "2026-09-11T11:57:26.465147+00:00"
     }
-  ]
+  ],
+  "leadCounter": 1005,
+  "ticketCounter": 1002
 }
