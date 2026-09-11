@@ -774,6 +774,19 @@
       "notes": "Location: Gorakhpur. Plan: ₹6,999/yr. Requirement: Demonstration for 3 counters & barcode scanner integration."
     },
     {
+      "id": "LEAD-1164",
+      "name": "Rohan Verma",
+      "mobile": "919999999002",
+      "businessName": "",
+      "serviceRequired": "Software: Billing & Invoicing Software",
+      "requirements": "Users: 3 counters | Notes: Need thermal printer and barcode scanner",
+      "usersCount": "",
+      "budget": "",
+      "status": "Pending",
+      "createdAt": "2026-09-11 15:45:21",
+      "notes": "Users: 3 counters | Notes: Need thermal printer and barcode scanner"
+    },
+    {
       "id": "LEAD-1163",
       "name": "Rohan Verma",
       "mobile": "919999999002",
@@ -2514,8 +2527,8 @@
       "priority": "Medium",
       "status": "Open",
       "adminNotes": "Assigned to telecom integration desk.",
-      "createdAt": "2026-09-11T10:53:02.031Z",
-      "updatedAt": "2026-09-11T10:53:02.031Z"
+      "createdAt": "2026-09-11T11:00:07.614Z",
+      "updatedAt": "2026-09-11T11:00:07.614Z"
     },
     {
       "id": "TICK-1002",
@@ -2527,8 +2540,8 @@
       "priority": "Low",
       "status": "Resolved",
       "adminNotes": "Resolved via AnyDesk remote session.",
-      "createdAt": "2026-09-09T14:53:02.031Z",
-      "updatedAt": "2026-09-10T14:53:02.031Z"
+      "createdAt": "2026-09-09T15:00:07.615Z",
+      "updatedAt": "2026-09-10T15:00:07.615Z"
     }
   ],
   "conversations": {
@@ -2617,9 +2630,9 @@
       "phone": "919876543210",
       "status": "open",
       "humanAgentTakeover": false,
-      "unreadCount": 6,
+      "unreadCount": 1,
       "lastMessage": "🏢 *Infotech Software SMS - Our Services:*\n\n💻 *Software Solutions:*\n• *Enterprise Cloud Billing Suite (Edited)*: Multi-counter GST billing with thermal printer integration\n• *CRM Software*: Customer Relationship Management with automated lead capturing and sales pipeline.\n• *GST Billing & Invoicing Software*: Fast, user-friendly billing software for retail shops, wholesalers, and distributors.\n• *School & Hospital Management Systems*: Dedicated ERP solutions for educational institutes, clinics, and multi-specialty hospitals.\n• *Custom Web & Mobile App Development*: Tailor-made software, responsive web portals, and Android/iOS apps built to your exact specs.\n\n📲 *Enterprise SMS & Messaging:*\n• *Promotional SMS*: High-speed bulk SMS delivery for marketing offers, festive sales, and promotions.\n• *Transactional SMS*: Instant delivery 24 hours a day for order confirmations, booking receipts, and account alerts.\n• *OTP SMS Service*: Ultra-fast 2 to 4-second delivery for login authentications, passwords, and verifications.\n• *Bulk SMS Gateway & Portal*: Feature-rich web dashboard and desktop software to upload Excel files and blast SMS effortlessly.\n• *SMS API & WhatsApp API Integration*: Developer-friendly REST API for seamless integration with any website, CRM, or billing software.\n\n📌 *Next Steps:*\nReply *2* for Software Solutions Enquiry\nReply *3* for SMS Services & Packages\nReply *5* to Get a Custom Quote\nReply *0* for Main Menu",
-      "lastMessageAt": "2026-09-11 14:53:03",
+      "lastMessageAt": "2026-09-11 15:45:23",
       "createdAt": "2026-09-10 14:33:27"
     },
     "918888777766": {
@@ -3694,6 +3707,42 @@
       "text": "Hello, send main menu",
       "messageType": "text",
       "timestamp": "2026-09-11T07:45:55.895871+00:00"
+    },
+    {
+      "id": "msg_284defd0-f838-437c-8171-1e51c42ab529",
+      "conversationPhone": "919876543210",
+      "direction": "outbound",
+      "senderType": "bot",
+      "text": "🏢 *Infotech Software SMS - Our Services:*\n\n💻 *Software Solutions:*\n• *Enterprise Cloud Billing Suite (Edited)*: Multi-counter GST billing with thermal printer integration\n• *CRM Software*: Customer Relationship Management with automated lead capturing and sales pipeline.\n• *GST Billing & Invoicing Software*: Fast, user-friendly billing software for retail shops, wholesalers, and distributors.\n• *School & Hospital Management Systems*: Dedicated ERP solutions for educational institutes, clinics, and multi-specialty hospitals.\n• *Custom Web & Mobile App Development*: Tailor-made software, responsive web portals, and Android/iOS apps built to your exact specs.\n\n📲 *Enterprise SMS & Messaging:*\n• *Promotional SMS*: High-speed bulk SMS delivery for marketing offers, festive sales, and promotions.\n• *Transactional SMS*: Instant delivery 24 hours a day for order confirmations, booking receipts, and account alerts.\n• *OTP SMS Service*: Ultra-fast 2 to 4-second delivery for login authentications, passwords, and verifications.\n• *Bulk SMS Gateway & Portal*: Feature-rich web dashboard and desktop software to upload Excel files and blast SMS effortlessly.\n• *SMS API & WhatsApp API Integration*: Developer-friendly REST API for seamless integration with any website, CRM, or billing software.\n\n📌 *Next Steps:*\nReply *2* for Software Solutions Enquiry\nReply *3* for SMS Services & Packages\nReply *5* to Get a Custom Quote\nReply *0* for Main Menu",
+      "messageType": "text",
+      "timestamp": "2026-09-11 15:45:23"
+    },
+    {
+      "id": "msg_4223c4f1-f0d2-463e-8804-492b5dac579f",
+      "conversationPhone": "919876543210",
+      "direction": "inbound",
+      "senderType": "customer",
+      "text": "1",
+      "messageType": "text",
+      "timestamp": "2026-09-11 15:45:23"
+    },
+    {
+      "id": "msg_2e464523-b39d-43fe-b186-7e2a1551e568",
+      "conversationPhone": "919876543210",
+      "direction": "outbound",
+      "senderType": "bot",
+      "text": "🏢 *Infotech Software SMS - Our Services:*\n\n💻 *Software Solutions:*\n• *Enterprise Cloud Billing Suite (Edited)*: Multi-counter GST billing with thermal printer integration\n• *CRM Software*: Customer Relationship Management with automated lead capturing and sales pipeline.\n• *GST Billing & Invoicing Software*: Fast, user-friendly billing software for retail shops, wholesalers, and distributors.\n• *School & Hospital Management Systems*: Dedicated ERP solutions for educational institutes, clinics, and multi-specialty hospitals.\n• *Custom Web & Mobile App Development*: Tailor-made software, responsive web portals, and Android/iOS apps built to your exact specs.\n\n📲 *Enterprise SMS & Messaging:*\n• *Promotional SMS*: High-speed bulk SMS delivery for marketing offers, festive sales, and promotions.\n• *Transactional SMS*: Instant delivery 24 hours a day for order confirmations, booking receipts, and account alerts.\n• *OTP SMS Service*: Ultra-fast 2 to 4-second delivery for login authentications, passwords, and verifications.\n• *Bulk SMS Gateway & Portal*: Feature-rich web dashboard and desktop software to upload Excel files and blast SMS effortlessly.\n• *SMS API & WhatsApp API Integration*: Developer-friendly REST API for seamless integration with any website, CRM, or billing software.\n\n📌 *Next Steps:*\nReply *2* for Software Solutions Enquiry\nReply *3* for SMS Services & Packages\nReply *5* to Get a Custom Quote\nReply *0* for Main Menu",
+      "messageType": "text",
+      "timestamp": "2026-09-11 15:27:15"
+    },
+    {
+      "id": "msg_7756900a-7379-44f7-9a97-2ebf3b24e1df",
+      "conversationPhone": "919876543210",
+      "direction": "inbound",
+      "senderType": "customer",
+      "text": "1",
+      "messageType": "text",
+      "timestamp": "2026-09-11 15:27:15"
     },
     {
       "id": "msg_b893586d-0c8b-4fd5-9515-f0d13b9ab54e",
@@ -5422,42 +5471,6 @@
       "text": "1",
       "messageType": "text",
       "timestamp": "2026-09-10 19:35:23"
-    },
-    {
-      "id": "msg_a685aca0-5c5d-4fbe-9257-c71e28320a2e",
-      "conversationPhone": "919876543210",
-      "direction": "outbound",
-      "senderType": "bot",
-      "text": "🏢 *Infotech Software SMS - Our Services:*\n\n💻 *Software Solutions:*\n• *ERP Software Solutions*: Comprehensive Enterprise Resource Planning for manufacturing, inventory & finance.\n• *CRM Software*: Customer Relationship Management with automated lead capturing and sales pipeline.\n• *GST Billing & Invoicing Software*: Fast, user-friendly billing software for retail shops, wholesalers, and distributors.\n• *School & Hospital Management Systems*: Dedicated ERP solutions for educational institutes, clinics, and multi-specialty hospitals.\n• *Custom Web & Mobile App Development*: Tailor-made software, responsive web portals, and Android/iOS apps built to your exact specs.\n\n📲 *Enterprise SMS & Messaging:*\n• *Promotional SMS*: High-speed bulk SMS delivery for marketing offers, festive sales, and promotions.\n• *Transactional SMS*: Instant delivery 24 hours a day for order confirmations, booking receipts, and account alerts.\n• *OTP SMS Service*: Ultra-fast 2 to 4-second delivery for login authentications, passwords, and verifications.\n• *Bulk SMS Gateway & Portal*: Feature-rich web dashboard and desktop software to upload Excel files and blast SMS effortlessly.\n• *SMS API & WhatsApp API Integration*: Developer-friendly REST API for seamless integration with any website, CRM, or billing software.\n\n📌 *Next Steps:*\nReply *2* for Software Solutions Enquiry\nReply *3* for SMS Services & Packages\nReply *5* to Get a Custom Quote\nReply *0* for Main Menu",
-      "messageType": "text",
-      "timestamp": "2026-09-10 19:08:08"
-    },
-    {
-      "id": "msg_f347c5e4-8367-452a-8e19-7b44837f7e11",
-      "conversationPhone": "919876543210",
-      "direction": "inbound",
-      "senderType": "customer",
-      "text": "1",
-      "messageType": "text",
-      "timestamp": "2026-09-10 19:08:08"
-    },
-    {
-      "id": "msg_a8e0a212-aabe-4f74-94e3-25cf5b0e5f61",
-      "conversationPhone": "919876543210",
-      "direction": "outbound",
-      "senderType": "bot",
-      "text": "🏢 *Infotech Software SMS - Our Services:*\n\n💻 *Software Solutions:*\n• *ERP Software Solutions*: Comprehensive Enterprise Resource Planning for manufacturing, inventory & finance.\n• *CRM Software*: Customer Relationship Management with automated lead capturing and sales pipeline.\n• *GST Billing & Invoicing Software*: Fast, user-friendly billing software for retail shops, wholesalers, and distributors.\n• *School & Hospital Management Systems*: Dedicated ERP solutions for educational institutes, clinics, and multi-specialty hospitals.\n• *Custom Web & Mobile App Development*: Tailor-made software, responsive web portals, and Android/iOS apps built to your exact specs.\n\n📲 *Enterprise SMS & Messaging:*\n• *Promotional SMS*: High-speed bulk SMS delivery for marketing offers, festive sales, and promotions.\n• *Transactional SMS*: Instant delivery 24 hours a day for order confirmations, booking receipts, and account alerts.\n• *OTP SMS Service*: Ultra-fast 2 to 4-second delivery for login authentications, passwords, and verifications.\n• *Bulk SMS Gateway & Portal*: Feature-rich web dashboard and desktop software to upload Excel files and blast SMS effortlessly.\n• *SMS API & WhatsApp API Integration*: Developer-friendly REST API for seamless integration with any website, CRM, or billing software.\n\n📌 *Next Steps:*\nReply *2* for Software Solutions Enquiry\nReply *3* for SMS Services & Packages\nReply *5* to Get a Custom Quote\nReply *0* for Main Menu",
-      "messageType": "text",
-      "timestamp": "2026-09-10 19:07:20"
-    },
-    {
-      "id": "msg_cc6a3d13-b1e6-4948-80d7-cdd0745a2fa5",
-      "conversationPhone": "919876543210",
-      "direction": "inbound",
-      "senderType": "customer",
-      "text": "1",
-      "messageType": "text",
-      "timestamp": "2026-09-10 19:07:20"
     }
   ]
 }
